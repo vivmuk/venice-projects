@@ -1,7 +1,16 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "total": 56,
  "films": [
+  {
+   "slug": "fable5",
+   "name": "Fable5",
+   "made": "2026-11-29",
+   "video": "films/fable5.mp4",
+   "poster": "films/fable5.jpg",
+   "live": "https://fable5.up.railway.app",
+   "tagline": "Six chapters of a storybook legend and six sealed treasures to unseal — with the real Claude Fable 5 living inside Chapters 1, 4, 5 and 6."
+  },
   {
    "slug": "vivgpt",
    "name": "vGPT (Venice Instrument)",
