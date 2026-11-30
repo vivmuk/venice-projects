@@ -1,7 +1,16 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "total": 56,
  "films": [
+  {
+   "slug": "harness-engineering",
+   "name": "Harness Engineering",
+   "made": "2026-11-30",
+   "video": "films/harness-engineering.mp4",
+   "poster": "films/harness-engineering.jpg",
+   "live": "https://harnessviv.up.railway.app",
+   "tagline": "Describe the work and the generator designs the full harness — rules, playbooks, agents, state, anti-patterns and a starter bundle, with built-in quality gates."
+  },
   {
    "slug": "fable5",
    "name": "Fable5",
