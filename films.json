@@ -1,7 +1,16 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "total": 56,
  "films": [
+  {
+   "slug": "ai-in-action",
+   "name": "AI in Action",
+   "made": "2026-12-01",
+   "video": "films/ai-in-action.mp4",
+   "poster": "films/ai-in-action.jpg",
+   "live": "https://aiinaction.up.railway.app",
+   "tagline": "Point your agent at the page and it takes it from there — 65 open Medical Affairs skills, 17 missions and a fictional pharma company's data, no coding and no company systems."
+  },
   {
    "slug": "harness-engineering",
    "name": "Harness Engineering",
