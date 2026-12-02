@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "total": 56,
  "films": [
+  {
+   "slug": "engineering-leader-academy",
+   "name": "Engineering Leader Academy",
+   "made": "2026-12-02",
+   "video": "films/engineering-leader-academy.mp4",
+   "poster": "films/engineering-leader-academy.jpg",
+   "live": "https://engineeringacademy.up.railway.app",
+   "tagline": "Six plain-English courses and 72 short lessons, one card a night — read the card, answer on paper, take the stamp."
+  },
   {
    "slug": "ai-in-action",
    "name": "AI in Action",
