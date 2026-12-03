@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "total": 56,
  "films": [
+  {
+   "slug": "infinite-productivity",
+   "name": "Infinite Productivity",
+   "made": "2026-12-03",
+   "video": "films/infinite-productivity.mp4",
+   "poster": "films/infinite-productivity.jpg",
+   "live": "https://infiniteproductivity.up.railway.app",
+   "tagline": "One AI leader's field notes, 2022 → 2026: five moments that bent the curve, 103 public repositories and six working forms built for scrutiny."
+  },
   {
    "slug": "engineering-leader-academy",
    "name": "Engineering Leader Academy",
