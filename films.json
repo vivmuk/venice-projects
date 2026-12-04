@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "total": 56,
  "films": [
+  {
+   "slug": "cogs",
+   "name": "Cogs (The Alchemist's Ledger)",
+   "made": "2026-12-04",
+   "video": "films/cogs.mp4",
+   "poster": "films/cogs.jpg",
+   "live": "https://cogs.up.railway.app",
+   "tagline": "Snap a product and get its real cost of goods — eight priced components, labour, markup and margin, read off a live run in about two seconds."
+  },
   {
    "slug": "infinite-productivity",
    "name": "Infinite Productivity",
