@@ -1,20 +1,17 @@
 'use strict';
 
-/* Venice Projects — private archive gate.
- * A Venice API key is checked live against api.venice.ai; the browser gets a
- * signed, HttpOnly session cookie. The key itself is never stored or logged.
+/* Venice Projects — public showcase.
+ * No key gate: the archive is meant to be read. The server is a small static
+ * host with gzip, ETags and cache classes tuned per file type.
  */
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
+const zlib = require('zlib');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8080);
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const SESSION_TTL = 12 * 60 * 60 * 1000;
-const COOKIE = 'vp_session';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -34,116 +31,102 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
-const attempts = new Map();
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt']);
 
-function sign(value) {
-  return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('base64url');
-}
+const SECURITY = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "img-src 'self' data:",
+    "media-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'"
+  ].join('; ')
+};
 
-function issueSession() {
-  const exp = String(Date.now() + SESSION_TTL);
-  return `${exp}.${sign(exp)}`;
-}
+/* gzip is deterministic for a given file version; keep a tiny cache so repeat
+ * requests skip the compression cost. Keyed by path + mtime + size. */
+const gzCache = new Map();
 
-function readCookie(req, name) {
-  const raw = req.headers.cookie || '';
-  for (const part of raw.split(';')) {
-    const i = part.indexOf('=');
-    if (i < 0) continue;
-    if (part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
-  }
-  return '';
-}
-
-function hasSession(req) {
-  const token = readCookie(req, COOKIE);
-  const [exp, sig] = token.split('.');
-  if (!exp || !sig || Number(exp) < Date.now()) return false;
-  const expected = sign(exp);
-  const a = Buffer.from(sig);
-  const b = Buffer.from(expected);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
-
-function cookieHeader(req, value, maxAge) {
-  const secure = (req.headers['x-forwarded-proto'] || '').includes('https') ? '; Secure' : '';
-  return `${COOKIE}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+function cacheControl(ext) {
+  if (ext === '.html') return 'no-cache';
+  if (ext === '.mp4' || ext === '.webm') return 'public, max-age=604800';
+  if (['.jpg', '.jpeg', '.png', '.webp', '.svg', '.ico'].includes(ext)) return 'public, max-age=86400';
+  if (ext === '.woff2') return 'public, max-age=31536000, immutable';
+  return 'public, max-age=600';
 }
 
 function send(res, status, body, headers = {}) {
-  res.writeHead(status, {
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'X-Frame-Options': 'SAMEORIGIN',
-    ...headers
-  });
+  res.writeHead(status, { ...SECURITY, ...headers });
   res.end(body);
 }
 
-function redirect(res, location, headers = {}) {
-  send(res, 302, '', { Location: location, ...headers });
+function notFound(res) {
+  send(res, 404,
+    '<!doctype html><meta charset="utf-8"><title>Not found</title>' +
+    '<body style="margin:0;background:#05060a;color:#e8f0ff;font:16px/1.6 system-ui;display:grid;place-items:center;height:100vh">' +
+    '<div style="text-align:center"><p style="letter-spacing:.3em;font-size:12px;color:#7a8699">404</p>' +
+    '<p>That page is not in the archive. <a href="/" style="color:#00e5ff">Back to the projects</a>.</p></div>',
+    { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
 }
 
-function json(res, status, payload, headers = {}) {
-  send(res, status, JSON.stringify(payload), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
+function redirect(res, location, status = 302) {
+  send(res, status, '', { Location: location, 'Cache-Control': 'no-store' });
 }
 
-function rateLimited(ip) {
-  const now = Date.now();
-  const entry = attempts.get(ip) || { count: 0, reset: now + 10 * 60 * 1000 };
-  if (now > entry.reset) {
-    entry.count = 0;
-    entry.reset = now + 10 * 60 * 1000;
+function serveFile(req, res, file, stat) {
+  const ext = path.extname(file).toLowerCase();
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  const base = {
+    'Content-Type': MIME[ext] || 'application/octet-stream',
+    'Cache-Control': cacheControl(ext),
+    'ETag': etag,
+    'Accept-Ranges': 'bytes',
+    'Vary': 'Accept-Encoding'
+  };
+
+  if (req.headers['if-none-match'] === etag) {
+    return send(res, 304, '', base);
   }
-  entry.count += 1;
-  attempts.set(ip, entry);
-  return entry.count > 10;
-}
 
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk;
-      if (body.length > 8192) {
-        reject(new Error('too_large'));
-        req.destroy();
-      }
-    });
-    req.on('end', () => resolve(body));
-    req.on('error', reject);
-  });
-}
-
-async function verifyVeniceKey(apiKey) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-  try {
-    // /models is public, so it cannot prove a key. A one-token chat call is the
-    // cheapest endpoint that actually authenticates the key.
-    const response = await fetch('https://api.venice.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: 'deepseek-v4-1-flash-1017',
-        messages: [{ role: 'user', content: 'hi' }],
-        max_tokens: 1
-      }),
-      signal: controller.signal
-    });
-    return response.ok;
-  } catch {
-    return false;
-  } finally {
-    clearTimeout(timer);
+  const range = req.headers.range;
+  if (range && /^bytes=/.test(range)) {
+    const [rawStart, rawEnd] = range.replace(/bytes=/, '').split('-');
+    const start = Number.isFinite(parseInt(rawStart, 10)) ? parseInt(rawStart, 10) : 0;
+    const end = rawEnd ? Math.min(parseInt(rawEnd, 10), stat.size - 1) : stat.size - 1;
+    if (!Number.isFinite(start) || start >= stat.size || end < start) {
+      return send(res, 416, '', { ...base, 'Content-Range': `bytes */${stat.size}` });
+    }
+    res.writeHead(206, { ...SECURITY, ...base, 'Content-Range': `bytes ${start}-${end}/${stat.size}`, 'Content-Length': end - start + 1 });
+    if (req.method === 'HEAD') return res.end();
+    return fs.createReadStream(file, { start, end }).pipe(res);
   }
-}
 
-function loginPage() {
-  return fs.readFileSync(path.join(ROOT, 'login.html'));
+  const wantsGzip = COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+  if (!wantsGzip) {
+    res.writeHead(200, { ...SECURITY, ...base, 'Content-Length': stat.size });
+    if (req.method === 'HEAD') return res.end();
+    return fs.createReadStream(file).pipe(res);
+  }
+
+  const key = `${file}:${stat.size}:${stat.mtimeMs}`;
+  let body = gzCache.get(key);
+  if (!body) {
+    body = zlib.gzipSync(fs.readFileSync(file), { level: 6 });
+    if (gzCache.size > 64) gzCache.clear();
+    gzCache.set(key, body);
+  }
+  res.writeHead(200, { ...SECURITY, ...base, 'Content-Encoding': 'gzip', 'Content-Length': body.length });
+  if (req.method === 'HEAD') return res.end();
+  res.end(body);
 }
 
 function serveStatic(req, res, pathname) {
@@ -154,6 +137,8 @@ function serveStatic(req, res, pathname) {
   } catch {
     return send(res, 400, 'Bad request', { 'Content-Type': 'text/plain; charset=utf-8' });
   }
+  if (rel.includes('\0')) return send(res, 400, 'Bad request', { 'Content-Type': 'text/plain; charset=utf-8' });
+
   const file = path.normalize(path.join(ROOT, rel));
   if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden', { 'Content-Type': 'text/plain; charset=utf-8' });
 
@@ -161,101 +146,42 @@ function serveStatic(req, res, pathname) {
     if (!err && stat.isDirectory()) {
       const index = path.join(file, 'index.html');
       return fs.stat(index, (indexErr, indexStat) => {
-        if (indexErr || !indexStat.isFile()) {
-          return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
-        }
-        streamFile(req, res, index, indexStat);
+        if (indexErr || !indexStat.isFile()) return notFound(res);
+        serveFile(req, res, index, indexStat);
       });
     }
-    if (err || !stat.isFile()) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
-    streamFile(req, res, file, stat);
+    if (err || !stat.isFile()) return notFound(res);
+    serveFile(req, res, file, stat);
   });
 }
 
-function streamFile(req, res, file, stat) {
-  const ext = path.extname(file).toLowerCase();
-  const common = {
-    'Content-Type': MIME[ext] || 'application/octet-stream',
-    'X-Content-Type-Options': 'nosniff',
-    'Accept-Ranges': 'bytes',
-    'Cache-Control': ext === '.html' ? 'no-store' : 'public, max-age=3600'
-  };
-
-  // Range requests let the browser scrub a film without downloading all of it.
-  const range = req.headers.range;
-  if (range && /^bytes=/.test(range)) {
-    const [rawStart, rawEnd] = range.replace(/bytes=/, '').split('-');
-    const start = Number.isFinite(parseInt(rawStart, 10)) ? parseInt(rawStart, 10) : 0;
-    const end = rawEnd ? Math.min(parseInt(rawEnd, 10), stat.size - 1) : stat.size - 1;
-    if (!Number.isFinite(start) || start >= stat.size || end < start) {
-      return send(res, 416, '', { 'Content-Range': `bytes */${stat.size}` });
-    }
-    res.writeHead(206, { ...common, 'Content-Range': `bytes ${start}-${end}/${stat.size}`, 'Content-Length': end - start + 1 });
-    if (req.method === 'HEAD') return res.end();
-    return fs.createReadStream(file, { start, end }).pipe(res);
-  }
-
-  res.writeHead(200, { ...common, 'Content-Length': stat.size });
-  if (req.method === 'HEAD') return res.end();
-  fs.createReadStream(file).pipe(res);
-}
-
-const server = http.createServer(async (req, res) => {
+const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = url.pathname;
 
-  if (pathname === '/health') return json(res, 200, { status: 'ok' });
-
-  if (pathname === '/login' || pathname === '/login.html') {
-    if (hasSession(req)) return redirect(res, '/');
-    return send(res, 200, loginPage(), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  if (pathname === '/health') {
+    return send(res, 200, JSON.stringify({ status: 'ok', access: 'public' }),
+      { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   }
 
-  if (pathname === '/api/login' && req.method === 'POST') {
-    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-    if (rateLimited(ip)) return json(res, 429, { error: 'Too many attempts. Wait ten minutes and try again.' });
-
-    let apiKey = '';
-    try {
-      const body = await readBody(req);
-      apiKey = String((JSON.parse(body || '{}').apiKey) || '').trim();
-    } catch {
-      return json(res, 400, { error: 'Could not read that request.' });
-    }
-
-    if (apiKey.length < 10 || apiKey.length > 512) {
-      return json(res, 400, { error: 'That does not look like a Venice API key.' });
-    }
-
-    const valid = await verifyVeniceKey(apiKey);
-    if (!valid) return json(res, 401, { error: 'Venice rejected that key. Check it and try again.' });
-
-    return json(res, 200, { ok: true, next: safeNext(url.searchParams.get('next')) }, {
-      'Set-Cookie': cookieHeader(req, issueSession(), Math.floor(SESSION_TTL / 1000))
-    });
+  // Old private-archive links and bookmarks land home instead of a 404.
+  if (pathname === '/login' || pathname === '/login.html' || pathname.startsWith('/api/')) {
+    return redirect(res, '/', 301);
   }
 
-  if (pathname === '/api/logout' && req.method === 'POST') {
-    return redirect(res, '/login', { 'Set-Cookie': cookieHeader(req, '', 0) });
-  }
-
-  if (!hasSession(req)) {
-    const next = encodeURIComponent(pathname + url.search);
-    return redirect(res, `/login?next=${next}`);
+  // One canonical URL per page: /films/ -> /films, so relative asset paths in a
+  // page always resolve against the same base.
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    return redirect(res, pathname.slice(0, -1) + url.search, 301);
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    return send(res, 405, 'Method not allowed', { 'Content-Type': 'text/plain; charset=utf-8' });
+    return send(res, 405, 'Method not allowed', { 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, HEAD' });
   }
 
   return serveStatic(req, res, pathname);
 });
 
-function safeNext(value) {
-  if (!value || !value.startsWith('/') || value.startsWith('//')) return '/';
-  return value;
-}
-
 server.listen(PORT, () => {
-  console.log(`Venice Projects gate listening on ${PORT}`);
+  console.log(`Venice Projects (public) listening on ${PORT}`);
 });

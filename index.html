@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Venice Projects — 18 months, one API key</title>
-<meta name="description" content="A living archive of every Venice-API project — from the 70s card creator to KinderQuill and the fleet of agents beyond.">
+<title>Venice Projects — 18 months of shipping on one API</title>
+<meta name="description" content="A living archive of every Venice-API project — 90+ live apps, agents, games and courses, from the 70s birthday card to KinderQuill, plus a launch film for each one.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:title" content="Venice Projects — 18 months of shipping on one API">
+<meta property="og:description" content="90+ live apps built on the Venice API, with a 20-second launch film for each.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <style>
 :root{
   --bg:#05060a; --bg2:#0a0c14; --ink:#e8f0ff; --dim:#7a8699;
@@ -145,7 +150,7 @@ footer .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;backgr
 .hero .scroll-hint{display:none}
 .catalog{padding-top:18px}
 .cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.cat-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;font-weight:700}
+.cat-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#ffc46b;text-transform:uppercase;font-weight:700}
 .cat-kicker b{color:var(--cyan);font-size:12px}
 .cat-head h2{margin-top:8px;font-size:clamp(34px,4.2vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
 .cat-tools{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0;padding:9px 0;background:rgba(5,6,10,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -187,21 +192,92 @@ footer .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;backgr
   .cat-search{flex:1 1 100%}
   .cat-chips{width:100%;flex-wrap:wrap;overflow:visible;padding-bottom:0}
 }
+/* ==== SITE NAV ==== */
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:14px;top:12px;z-index:70;background:var(--amber);color:#120a00;padding:10px 14px;border-radius:8px;font-family:var(--mono);font-size:12px;text-decoration:none}
+.nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;background:rgba(5,6,10,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .brand{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);text-decoration:none;white-space:nowrap}
+.nav .brand b{color:var(--ink)}
+.nav .links{display:flex;align-items:center;gap:4px}
+.nav .links a{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#a4b0c2;text-decoration:none;padding:9px 12px;border-radius:8px;transition:color .2s,background .2s}
+.nav .links a:hover{color:var(--ink);background:#121826}
+.nav .links a.films{color:#120a00;background:linear-gradient(90deg,var(--amber),#ff8a3d);font-weight:700;margin-right:6px}
+.nav .links a.films:hover{filter:brightness(1.06);box-shadow:0 10px 26px -12px rgba(255,176,32,.9)}
+.nav .links a.films b{color:#3a1c00}
+.burger{display:none;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:12px 14px;min-height:44px;border-radius:9px;cursor:pointer}
+.burger:hover{border-color:#2b3a52}
+.burger span{display:block;width:16px;height:2px;background:currentColor;position:relative}
+.burger span:before,.burger span:after{content:'';position:absolute;left:0;width:16px;height:2px;background:currentColor}
+.burger span:before{top:-5px}.burger span:after{top:5px}
+.burger[aria-expanded="true"]{border-color:var(--amber);color:var(--amber)}
+.menu{position:fixed;top:58px;left:0;right:0;z-index:49;background:#080a12;border-bottom:1px solid var(--line);padding:6px 14px 16px;display:none;box-shadow:0 30px 60px -30px #000}
+.menu.on{display:block}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 6px;border-bottom:1px solid #111724;text-decoration:none;color:var(--ink);font-size:16px;font-weight:600}
+.menu a:last-child{border-bottom:0}
+.menu a small{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:3px;letter-spacing:.02em}
+.menu a .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--amber);border:1px solid rgba(255,176,32,.35);border-radius:99px;padding:4px 8px;white-space:nowrap}
+.menu a.films{color:var(--amber)}
+.menu a.films .num{font-family:var(--mono);font-size:11px;color:var(--dim)}
+body{padding-top:58px}
+.hero{min-height:auto;padding-top:64px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-cta a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:99px;transition:.25s}
+.hero-cta a.primary{background:linear-gradient(90deg,var(--amber),#ff8a3d);color:#120a00;font-weight:700;box-shadow:0 14px 40px -14px rgba(255,176,32,.7)}
+.hero-cta a.primary:hover{transform:translateY(-2px)}
+.hero-cta a.ghost{border:1px solid var(--line);color:var(--ink)}
+.hero-cta a.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.cat-sub{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-top:10px}
+@media(max-width:760px){
+  .nav .links{display:none}
+  .burger{display:inline-flex}
+  .hero .eyebrow{font-size:10px;letter-spacing:.13em;white-space:nowrap}
+  .hero-cta{flex-direction:column}
+  .hero-cta a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#all">Skip to the catalog</a>
 <div id="prog"></div>
 <div id="cosmos"></div>
-<form class="signout" action="/api/logout" method="post">
-  <span>🔒 private session</span>
-  <button type="submit">Sign out</button>
-</form>
+
+<header class="nav">
+  <a class="brand" href="/"><b>Venice</b> Projects</a>
+  <nav class="links" aria-label="Sections">
+    <a class="films" href="/films">▶ Films <b class="filmcount"></b></a>
+    <a href="#favorites">Favorites</a>
+    <a href="#all">Catalog</a>
+    <a href="#netlify">Netlify era</a>
+    <a href="https://github.com/vivmuk" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <button class="burger" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu">
+    <span aria-hidden="true"></span> MENU
+  </button>
+</header>
+
+<div class="menu" id="navMenu" hidden>
+  <a class="films" href="/films">
+    <span>▶ Launch films<small>A twenty-second film for every app, one a day</small></span>
+    <b class="num filmcount"></b>
+  </a>
+  <a href="#favorites"><span>The favorites<small>Four worth opening first</small></span>★</a>
+  <a href="#all"><span>The live catalog<small>Everything shipped, searchable</small></span>→</a>
+  <a href="#netlify"><span>The Netlify era<small>Where it started</small></span>→</a>
+  <a href="https://github.com/vivmuk" target="_blank" rel="noopener"><span>GitHub<small>All the source</small></span>↗</a>
+</div>
 
 <section class="hero">
-  <a class="filmstrip" href="/films">▶ &nbsp;LAUNCH FILMS &nbsp;·&nbsp; one app a day <b id="filmcount"></b></a>
   <div class="eyebrow">vivmuk · venice.ai · 2025—2026<span class="cursor"></span></div>
   <h1><span class="grad">VENICE PROJECTS</span></h1>
   <div class="sub">One API key. Eighteen months of building. Every app, agent, game and course below runs on the Venice API — starting with one 70s birthday card, and compounding into a fleet.</div>
+  <div class="hero-cta">
+    <a class="primary" href="/films">▶ Launch films <b class="filmcount"></b></a>
+    <a class="ghost" href="#all">Browse the catalog ↓</a>
+  </div>
   <div class="stats">
     <div class="stat"><b data-count="100">0</b><span>GitHub Repos</span></div>
     <div class="stat"><b data-count="86">0</b><span>Railway Projects</span></div>
@@ -231,7 +307,7 @@ footer .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;backgr
         <a class="btn ghost" href="https://github.com/vivmuk/Childrensbook2" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <div class="kq-shot rv"><img src="screenshots/childrensbook2.jpg" alt="KinderQuill home screen"></div>
+    <div class="kq-shot rv"><img src="screenshots/childrensbook2.webp" alt="KinderQuill home screen" loading="lazy" decoding="async" width="1200" height="750"></div>
   </div>
 </section>
 
@@ -298,6 +374,7 @@ footer .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;backgr
     <div>
       <span class="cat-kicker">The live catalog</span>
       <h2>Everything I shipped.</h2>
+      <p class="cat-sub" id="archive-count">Every app in the archive, newest first.</p>
     </div>
   </div>
   <div class="cat-tools rv">
@@ -331,12 +408,12 @@ footer .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;backgr
   <div style="margin-top:10px;color:#3a4354">⚡ powered by venice.ai — private, uncensored inference</div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="app.js"></script>
 <script>
-fetch('films.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  const n=(d.films||[]).length, t=d.total||n, el=document.getElementById('filmcount');
-  if(el) el.textContent = n ? ` ${n}/${t}` : '';
+fetch('films.json').then(r=>r.json()).then(d=>{
+  const n=(d.films||[]).length, t=d.total||n;
+  document.querySelectorAll('.filmcount').forEach(el=>{ el.textContent = n ? `${n}/${t}` : ''; });
 }).catch(()=>{});
 </script>
 </body>

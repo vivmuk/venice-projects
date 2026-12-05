@@ -87,8 +87,10 @@ footer a{color:var(--cyan);text-decoration:none}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="/"><b>Venice</b> Projects</a>
-    <a class="back" href="/">← ARCHIVE</a>
+    <a class="brand" href="/"><b>Venice</b> Projects <span style="color:#3a4354">/</span> <span style="color:var(--amber)">Films</span></a>
+    <nav style="display:flex;gap:10px;align-items:center">
+      <a class="back" href="/">← ALL PROJECTS</a>
+    </nav>
   </div>
 
   <header class="hero">
@@ -109,7 +111,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </footer>
 </div>
 
-<div class="modal" id="modal">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName" aria-hidden="true">
   <div class="box">
     <video id="player" controls playsinline preload="none"></video>
     <div class="cap">
@@ -122,21 +124,32 @@ footer a{color:var(--cyan);text-decoration:none}
 <script>
 const S = { films: [], total: 0 };
 
+/* Films are published with root-relative paths; make them absolute so the page
+ * works at /films as well as /films/. */
+const abs = p => !p ? '' : (p.startsWith('/') ? p : '/' + p);
+
 function esc(s){ return String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+let lastFocus = null;
 
 function openFilm(f){
   const m = document.getElementById('modal');
   const v = document.getElementById('player');
-  v.src = f.video; v.poster = f.poster;
+  lastFocus = document.activeElement;
+  v.src = abs(f.video); v.poster = abs(f.poster);
   document.getElementById('mName').textContent = f.name;
   document.getElementById('mSub').textContent = f.tagline || '';
-  m.classList.add('on'); v.play().catch(()=>{});
+  m.classList.add('on'); m.setAttribute('aria-hidden','false');
+  document.getElementById('mClose').focus();
+  v.play().catch(()=>{});
 }
 function closeFilm(){
   const m = document.getElementById('modal');
   const v = document.getElementById('player');
+  if (!m.classList.contains('on')) return;
   v.pause(); v.removeAttribute('src'); v.load();
-  m.classList.remove('on');
+  m.classList.remove('on'); m.setAttribute('aria-hidden','true');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 document.getElementById('mClose').addEventListener('click', closeFilm);
 document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeFilm(); });
@@ -145,13 +158,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm();
 function card(f, i, n){
   const d = document.createElement('div');
   d.className = 'film';
-  d.innerHTML = `<div class="ph"><img loading="lazy" src="${esc(f.poster)}" alt=""><span class="no">${String(n).padStart(2,'0')}</span><span class="dur">0:20</span></div>
+  d.tabIndex = 0;
+  d.setAttribute('role', 'button');
+  d.setAttribute('aria-label', 'Play the launch film for ' + f.name);
+  d.innerHTML = `<div class="ph"><img loading="lazy" decoding="async" src="${esc(abs(f.poster))}" alt="" width="640" height="360"><span class="no">${String(n).padStart(2,'0')}</span><span class="dur">0:20</span></div>
     <div class="info"><b>${esc(f.name)}</b><span>${esc(f.made)}${f.live ? ' · ' + esc(new URL(f.live).hostname) : ''}</span></div>`;
   d.addEventListener('click', () => openFilm(f));
+  d.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(f); }
+  });
   return d;
 }
 
-fetch('films.json', { cache: 'no-store' })
+fetch('/films.json')
   .then(r => r.json())
   .then(data => {
     const films = (data.films || []).slice().sort((a,b) => (a.made < b.made ? 1 : a.made > b.made ? -1 : 0));
@@ -168,7 +187,7 @@ fetch('films.json', { cache: 'no-store' })
     const [first, ...rest] = films;
     document.getElementById('featured').innerHTML = `
       <div class="featured">
-        <div class="frame" id="fFrame"><img src="${esc(first.poster)}" alt=""><div class="play"><span></span></div></div>
+        <div class="frame" id="fFrame" tabindex="0" role="button" aria-label="Play the launch film for ${esc(first.name)}"><img src="${esc(abs(first.poster))}" alt=""><div class="play"><span></span></div></div>
         <div class="meta">
           <div><h2>${esc(first.name)}</h2><div class="tag">${esc(first.tagline || '')}</div></div>
           <div class="side">
@@ -178,13 +197,16 @@ fetch('films.json', { cache: 'no-store' })
           </div>
         </div>
       </div>`;
-    document.getElementById('fFrame').addEventListener('click', () => openFilm(first));
+    const fFrame = document.getElementById('fFrame');
+    fFrame.addEventListener('click', () => openFilm(first));
+    fFrame.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(first); } });
 
     const grid = document.getElementById('grid');
     rest.forEach((f, i) => grid.appendChild(card(f, i, films.length - i - 1)));
     if (!rest.length) document.getElementById('gridtitle').textContent = 'More tomorrow';
   })
   .catch(err => {
+    console.error('films load failed', err);
     document.getElementById('count').textContent = 'could not load the reel';
     document.getElementById('grid').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
   });

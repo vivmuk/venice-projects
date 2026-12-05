@@ -6,23 +6,23 @@
   "name": "KinderQuill",
   "url": "https://kinderquill.up.railway.app",
   "repo": "https://github.com/vivmuk/Childrensbook2",
-  "shot": "screenshots/childrensbook2.jpg",
+  "shot": "screenshots/childrensbook2.webp",
   "tag": "Venice-funded flagship",
-  "desc": "AI-powered children's storybook generator — age-appropriate stories (Venice text models), Studio Ghibli-style illustrations (qwen-image), and Kokoro TTS narration. Built around the bedtime ritual: daily rotating story prompts, reading streaks, and resume-where-you-left-off. The app that Venice funded — and the one that started everything else."
+  "desc": "AI-powered children's storybook generator \u2014 age-appropriate stories (Venice text models), Studio Ghibli-style illustrations (qwen-image), and Kokoro TTS narration. Built around the bedtime ritual: daily rotating story prompts, reading streaks, and resume-where-you-left-off. The app that Venice funded \u2014 and the one that started everything else."
  },
  "origin": {
   "name": "The 70s Card Creator",
   "url": "https://xmasviv.up.railway.app",
   "repo": "https://github.com/vivmuk/ChristmasCard",
   "shot": null,
-  "desc": "Where it all began: a retro Atomic-Xmas 'Daddy-O!' card generator — upload a photo, Venice paints it into a 1970s greeting card. One small script that turned into an eighteen-month building spree."
+  "desc": "Where it all began: a retro Atomic-Xmas 'Daddy-O!' card generator \u2014 upload a photo, Venice paints it into a 1970s greeting card. One small script that turned into an eighteen-month building spree."
  },
  "projects": [
   {
    "name": "NutriSnap",
    "url": "https://minimal-production-b450.up.railway.app",
-   "shot": "screenshots/nutrisnap.jpg",
-   "desc": "Snap a meal, read the numbers — super-minimalist AI nutrition tracker. BYOK-ready, rewritten from scratch.",
+   "shot": "screenshots/nutrisnap.webp",
+   "desc": "Snap a meal, read the numbers \u2014 super-minimalist AI nutrition tracker. BYOK-ready, rewritten from scratch.",
    "tags": [
     "health",
     "byok"
@@ -32,8 +32,8 @@
   {
    "name": "Venice Video",
    "url": "https://venicevideo.up.railway.app",
-   "shot": "screenshots/venice-video.jpg",
-   "desc": "Swiss-designed interface for Venice video models — model-aware params, self-healing requests, text/image/video-to-video.",
+   "shot": "screenshots/venice-video.webp",
+   "desc": "Swiss-designed interface for Venice video models \u2014 model-aware params, self-healing requests, text/image/video-to-video.",
    "tags": [
     "video",
     "swiss-design",
@@ -44,7 +44,7 @@
   {
    "name": "Katha",
    "url": "https://katha.up.railway.app",
-   "shot": "screenshots/katha.jpg",
+   "shot": "screenshots/katha.webp",
    "desc": "Conversational storytelling chat with a production API backend.",
    "tags": [
     "chat",
@@ -55,8 +55,8 @@
   {
    "name": "Messy Action",
    "url": "https://messyaction.up.railway.app",
-   "shot": "screenshots/messy-action.jpg",
-   "desc": "100 Days of Messy Action — terminal-style transcript archive & searchable database.",
+   "shot": "screenshots/messy-action.webp",
+   "desc": "100 Days of Messy Action \u2014 terminal-style transcript archive & searchable database.",
    "tags": [
     "archive",
     "search"
@@ -66,7 +66,7 @@
   {
    "name": "Mystery Menu",
    "url": "https://mystery-menu-production.up.railway.app",
-   "shot": "screenshots/mystery-menu.jpg",
+   "shot": "screenshots/mystery-menu.webp",
    "desc": "Mobile-first party game: two chefs draft five secret ingredients and bid against each other.",
    "tags": [
     "game",
@@ -77,8 +77,8 @@
   {
    "name": "Benchmark (ViviIndex)",
    "url": "https://benchmarkviv.up.railway.app",
-   "shot": "screenshots/benchmark.jpg",
-   "desc": "Real-API benchmark harness against Venice models — 6-track scoring, cost-per-score leaderboard.",
+   "shot": "screenshots/benchmark.webp",
+   "desc": "Real-API benchmark harness against Venice models \u2014 6-track scoring, cost-per-score leaderboard.",
    "tags": [
     "eval",
     "leaderboard"
@@ -88,8 +88,8 @@
   {
    "name": "Designviv (Styles + Techniques)",
    "url": "https://designviv.up.railway.app",
-   "shot": "screenshots/design-site.jpg",
-   "desc": "100 design styles + 226 frontend-technique compendium with live demos — agent-reference design library.",
+   "shot": "screenshots/design-site.webp",
+   "desc": "100 design styles + 226 frontend-technique compendium with live demos \u2014 agent-reference design library.",
    "tags": [
     "design",
     "agents"
@@ -99,7 +99,7 @@
   {
    "name": "ProteinLens",
    "url": "https://proteinlens.up.railway.app",
-   "shot": "screenshots/protein-lens.jpg",
+   "shot": "screenshots/protein-lens.webp",
    "desc": "AI protein folding + 3D visualization with an MSL mode for Medical Affairs.",
    "tags": [
     "science",
@@ -111,7 +111,7 @@
   {
    "name": "OpenEvidence",
    "url": "https://oe.up.railway.app",
-   "shot": "screenshots/openevidence.jpg",
+   "shot": "screenshots/openevidence.webp",
    "desc": "Evidence-based medical answer engine.",
    "tags": [
     "medical",
@@ -122,7 +122,7 @@
   {
    "name": "TrialPath (OncoMatch)",
    "url": "https://oncomatch.up.railway.app",
-   "shot": "screenshots/trialpath.jpg",
+   "shot": "screenshots/trialpath.webp",
    "desc": "Oncology trial matching powered by Venice reasoning models.",
    "tags": [
     "medical",
@@ -133,8 +133,8 @@
   {
    "name": "WildDeed",
    "url": "https://wilddeed-production.up.railway.app",
-   "shot": "screenshots/patient-mercy.jpg",
-   "desc": "A naturalist's background check for any piece of land — AI wildlife dossiers for US parcels.",
+   "shot": "screenshots/patient-mercy.webp",
+   "desc": "A naturalist's background check for any piece of land \u2014 AI wildlife dossiers for US parcels.",
    "tags": [
     "nature",
     "data"
@@ -144,8 +144,8 @@
   {
    "name": "Gujarati Kids",
    "url": "https://gujarati.up.railway.app",
-   "shot": "screenshots/gujarati.jpg",
-   "desc": "Learn Gujarati for kids (4–12) — speech, images, conversation, Krashen's comprehensible-input method.",
+   "shot": "screenshots/gujarati.webp",
+   "desc": "Learn Gujarati for kids (4\u201312) \u2014 speech, images, conversation, Krashen's comprehensible-input method.",
    "tags": [
     "education",
     "speech",
@@ -156,8 +156,8 @@
   {
    "name": "Music Viv",
    "url": "https://musicviv.up.railway.app",
-   "shot": "screenshots/music-viv.jpg",
-   "desc": "AI music generator — dynamic model capabilities, lyrics, instrumentation.",
+   "shot": "screenshots/music-viv.webp",
+   "desc": "AI music generator \u2014 dynamic model capabilities, lyrics, instrumentation.",
    "tags": [
     "music",
     "audio",
@@ -179,7 +179,7 @@
   {
    "name": "LogicViv",
    "url": "https://logicviv.up.railway.app",
-   "shot": "screenshots/logicviv.jpg",
+   "shot": "screenshots/logicviv.webp",
    "desc": "Logic-puzzle reasoning playground.",
    "tags": [
     "reasoning",
@@ -191,8 +191,8 @@
   {
    "name": "MADarwin",
    "url": "https://madarwin.up.railway.app",
-   "shot": "screenshots/madarwin.jpg",
-   "desc": "Medical Affairs Darwinism — field intelligence for MSL teams.",
+   "shot": "screenshots/madarwin.webp",
+   "desc": "Medical Affairs Darwinism \u2014 field intelligence for MSL teams.",
    "tags": [
     "pharma",
     "strategy",
@@ -203,7 +203,7 @@
   {
    "name": "Cognitive Bias",
    "url": "https://cogviv.up.railway.app",
-   "shot": "screenshots/cognitive-bias.jpg",
+   "shot": "screenshots/cognitive-bias.webp",
    "desc": "Interactive catalog of cognitive biases with AI reframing.",
    "tags": [
     "psychology",
@@ -215,7 +215,7 @@
   {
    "name": "vivGPT",
    "url": "https://vivgpt.up.railway.app",
-   "shot": "screenshots/vivgpt.jpg",
+   "shot": "screenshots/vivgpt.webp",
    "desc": "General-purpose Venice chat interface.",
    "tags": [
     "chat"
@@ -225,7 +225,7 @@
   {
    "name": "Fable5",
    "url": "https://fable5.up.railway.app",
-   "shot": "screenshots/fable5.jpg",
+   "shot": "screenshots/fable5.webp",
    "desc": "Interactive game teaching Fable 5's capabilities across 5 chapters.",
    "tags": [
     "game",
@@ -237,7 +237,7 @@
   {
    "name": "Harness Engineering",
    "url": "https://harnessviv.up.railway.app",
-   "shot": "screenshots/harness-engin.jpg",
+   "shot": "screenshots/harness-engin.webp",
    "desc": "Design agent harnesses for any domain.",
    "tags": [
     "agents",
@@ -248,7 +248,7 @@
   {
    "name": "AI in Action",
    "url": "https://aiinaction.up.railway.app",
-   "shot": "screenshots/ai-in-action-website.jpg",
+   "shot": "screenshots/ai-in-action-website.webp",
    "desc": "Showcase of AI in practice.",
    "tags": [
     "showcase"
@@ -258,7 +258,7 @@
   {
    "name": "Engineering Leader Academy",
    "url": "https://engineeringacademy.up.railway.app",
-   "shot": "screenshots/engineering-leader-academy.jpg",
+   "shot": "screenshots/engineering-leader-academy.webp",
    "desc": "Curriculum for engineering leadership.",
    "tags": [
     "education"
@@ -268,7 +268,7 @@
   {
    "name": "Infinite Productivity",
    "url": "https://infiniteproductivity.up.railway.app",
-   "shot": "screenshots/infinite-productivity.jpg",
+   "shot": "screenshots/infinite-productivity.webp",
    "desc": "Productivity systems course.",
    "tags": [
     "education"
@@ -278,7 +278,7 @@
   {
    "name": "Cogs",
    "url": "https://cogs.up.railway.app",
-   "shot": "screenshots/cogs.jpg",
+   "shot": "screenshots/cogs.webp",
    "desc": "Mechanical thinking toy.",
    "tags": [
     "game"
@@ -288,7 +288,7 @@
   {
    "name": "Horse Harness",
    "url": "https://web-production-07325.up.railway.app",
-   "shot": "screenshots/horse-harness.jpg",
+   "shot": "screenshots/horse-harness.webp",
    "desc": "Harness experiment.",
    "tags": [
     "experiment"
@@ -298,8 +298,8 @@
   {
    "name": "jevusecases",
    "url": "https://jev.up.railway.app",
-   "shot": "screenshots/jevusecases.jpg",
-   "desc": "Nineteen closed-answer jobs for a decision model — code, prompts, plates.",
+   "shot": "screenshots/jevusecases.webp",
+   "desc": "Nineteen closed-answer jobs for a decision model \u2014 code, prompts, plates.",
    "tags": [
     "eval",
     "bench"
@@ -309,7 +309,7 @@
   {
    "name": "Expert-KDense / Sci-Research",
    "url": "https://expertviv.up.railway.app",
-   "shot": "screenshots/experts-kdense.jpg",
+   "shot": "screenshots/experts-kdense.webp",
    "desc": "AI co-scientist experiences.",
    "tags": [
     "science",
@@ -320,7 +320,7 @@
   {
    "name": "Visper",
    "url": "https://visper.up.railway.app",
-   "shot": "screenshots/visper.jpg",
+   "shot": "screenshots/visper.webp",
    "desc": "Visual perception playground.",
    "tags": [
     "vision"
@@ -330,8 +330,8 @@
   {
    "name": "Vent",
    "url": "https://vent-production-f72f.up.railway.app",
-   "shot": "screenshots/vent.jpg",
-   "desc": "AI listening companion — vent safely.",
+   "shot": "screenshots/vent.webp",
+   "desc": "AI listening companion \u2014 vent safely.",
    "tags": [
     "wellbeing"
    ],
@@ -340,7 +340,7 @@
   {
    "name": "MA1 / MA Sandbox / MA AI Learning",
    "url": "https://ma1.up.railway.app",
-   "shot": "screenshots/ma1.jpg",
+   "shot": "screenshots/ma1.webp",
    "desc": "Medical Affairs learning & sandbox suite.",
    "tags": [
     "pharma",
@@ -353,8 +353,8 @@
   {
    "name": "Prompt Optimizer",
    "url": "https://promptoptimizer.netlify.app",
-   "shot": "screenshots/promptoptimizer.jpg",
-   "desc": "Turn rough ideas into engineered prompts — with the Be Ambitious engine and a Skill Vault of 11 tested viv-* skills. BYOK-ready.",
+   "shot": "screenshots/promptoptimizer.webp",
+   "desc": "Turn rough ideas into engineered prompts \u2014 with the Be Ambitious engine and a Skill Vault of 11 tested viv-* skills. BYOK-ready.",
    "tags": [
     "text",
     "tooling",
@@ -365,8 +365,8 @@
   {
    "name": "V/GEN (imagegenviv)",
    "url": "https://imagegenviv.netlify.app",
-   "shot": "screenshots/imagegenviv.jpg",
-   "desc": "AI image generator — the early Venice image playground, now BYOK-ready.",
+   "shot": "screenshots/imagegenviv.webp",
+   "desc": "AI image generator \u2014 the early Venice image playground, now BYOK-ready.",
    "tags": [
     "image",
     "early",
@@ -376,8 +376,8 @@
   {
    "name": "MultiGen",
    "url": "https://multigen.netlify.app",
-   "shot": "screenshots/multigen.jpg",
-   "desc": "BYOK multi-model studio — text/image/video/voice/music over your own Venice key. The BYOK blueprint.",
+   "shot": "screenshots/multigen.webp",
+   "desc": "BYOK multi-model studio \u2014 text/image/video/voice/music over your own Venice key. The BYOK blueprint.",
    "tags": [
     "byok",
     "studio"
@@ -387,8 +387,8 @@
   {
    "name": "Ghibli Celebration Generator",
    "url": "https://70animeclebration.netlify.app",
-   "shot": "screenshots/70animeclebration.jpg",
-   "desc": "A 70th birthday Ghibli-style celebration generator — now BYOK: bring your own Venice key.",
+   "shot": "screenshots/70animeclebration.webp",
+   "desc": "A 70th birthday Ghibli-style celebration generator \u2014 now BYOK: bring your own Venice key.",
    "tags": [
     "image",
     "birthday",
@@ -398,7 +398,7 @@
   {
    "name": "Sora 2 Prompt Assistant",
    "url": "https://sora2.netlify.app",
-   "shot": "screenshots/sora2.jpg",
+   "shot": "screenshots/sora2.webp",
    "desc": "Cinematic prompt engineering for video generation.",
    "tags": [
     "video",
@@ -409,7 +409,7 @@
   {
    "name": "Venice Web Scraper",
    "url": "https://scrapeviv.netlify.app",
-   "shot": "screenshots/scrapeviv.jpg",
+   "shot": "screenshots/scrapeviv.webp",
    "desc": "Scrape & analyze web pages with the Venice augment API.",
    "tags": [
     "tools",
@@ -419,7 +419,7 @@
   {
    "name": "The New Work Chart",
    "url": "https://workchart.netlify.app",
-   "shot": "screenshots/workchart.jpg",
+   "shot": "screenshots/workchart.webp",
    "desc": "AI-era org-chart rethink tool.",
    "tags": [
     "career"
@@ -428,7 +428,7 @@
   {
    "name": "MacroLens (Zepviv)",
    "url": "https://zepviv.netlify.app",
-   "shot": "screenshots/zepviv.jpg",
+   "shot": "screenshots/zepviv.webp",
    "desc": "Smart nutrition tracking.",
    "tags": [
     "health"
@@ -437,7 +437,7 @@
   {
    "name": "A-Calorie",
    "url": "https://acalorie.netlify.app",
-   "shot": "screenshots/acalorie.jpg",
+   "shot": "screenshots/acalorie.webp",
    "desc": "Food calorie counter with AI vision.",
    "tags": [
     "health",
@@ -447,8 +447,8 @@
   {
    "name": "Article-to-Podcast",
    "url": "https://audioviv.netlify.app",
-   "shot": "screenshots/audioviv.jpg",
-   "desc": "Article to podcast summarizer — Venice TTS.",
+   "shot": "screenshots/audioviv.webp",
+   "desc": "Article to podcast summarizer \u2014 Venice TTS.",
    "tags": [
     "audio",
     "tts",
@@ -458,7 +458,7 @@
   {
    "name": "YouTube Transcriber",
    "url": "https://scriptviv.netlify.app",
-   "shot": "screenshots/scriptviv.jpg",
+   "shot": "screenshots/scriptviv.webp",
    "desc": "Video transcript extraction and analysis.",
    "tags": [
     "transcript"
@@ -467,7 +467,7 @@
   {
    "name": "Mindful Leader",
    "url": "https://leaderviv.netlify.app",
-   "shot": "screenshots/leaderviv.jpg",
+   "shot": "screenshots/leaderviv.webp",
    "desc": "AI-powered leadership coaching.",
    "tags": [
     "coaching",
@@ -477,8 +477,8 @@
   {
    "name": "Field Medical Trainer",
    "url": "https://fmaitrainer.netlify.app",
-   "shot": "screenshots/fmaitrainer.jpg",
-   "desc": "Field Medical training platform — MSL roleplay scenarios.",
+   "shot": "screenshots/fmaitrainer.webp",
+   "desc": "Field Medical training platform \u2014 MSL roleplay scenarios.",
    "tags": [
     "pharma",
     "training"
@@ -487,8 +487,8 @@
   {
    "name": "Children's Book Generator (v1)",
    "url": "https://childrenbook.netlify.app",
-   "shot": "screenshots/childrenbook.jpg",
-   "desc": "KinderQuill's direct ancestor — the first children's book generator.",
+   "shot": "screenshots/childrenbook.webp",
+   "desc": "KinderQuill's direct ancestor \u2014 the first children's book generator.",
    "tags": [
     "flagship-lineage"
    ]
@@ -496,7 +496,7 @@
   {
    "name": "GPT-5 Capability Explorer",
    "url": "https://gpt5v.netlify.app",
-   "shot": "screenshots/gpt5v.jpg",
+   "shot": "screenshots/gpt5v.webp",
    "desc": "Interactive capability explorer.",
    "tags": [
     "research"
@@ -505,8 +505,8 @@
   {
    "name": "GenAI Chutney",
    "url": "https://genaichutney.com",
-   "shot": "screenshots/genaiclass.jpg",
-   "desc": "Introduction to Generative AI — custom-domain course site with BYOK image generator and prompt optimizer.",
+   "shot": "screenshots/genaiclass.webp",
+   "desc": "Introduction to Generative AI \u2014 custom-domain course site with BYOK image generator and prompt optimizer.",
    "tags": [
     "education",
     "byok"
@@ -516,7 +516,7 @@
   {
    "name": "GenAI Medical Affairs",
    "url": "https://genaima.netlify.app",
-   "shot": "screenshots/genaima.jpg",
+   "shot": "screenshots/genaima.webp",
    "desc": "GenAI impact primer for Medical Affairs.",
    "tags": [
     "pharma",
@@ -526,7 +526,7 @@
   {
    "name": "AI in Clinical Trials",
    "url": "https://clinai.netlify.app",
-   "shot": "screenshots/clinai.jpg",
+   "shot": "screenshots/clinai.webp",
    "desc": "Clinical trials AI explainer.",
    "tags": [
     "pharma",
@@ -536,8 +536,8 @@
   {
    "name": "Agentic Ad Board",
    "url": "https://agenticadboard.netlify.app",
-   "shot": "screenshots/agenticadboard.jpg",
-   "desc": "Medical Advisory Board — multi-agent simulation.",
+   "shot": "screenshots/agenticadboard.webp",
+   "desc": "Medical Advisory Board \u2014 multi-agent simulation.",
    "tags": [
     "pharma",
     "agents"
@@ -546,7 +546,7 @@
   {
    "name": "Scientific Platform Creator",
    "url": "https://scientificplatform.netlify.app",
-   "shot": "screenshots/scientificplatform.jpg",
+   "shot": "screenshots/scientificplatform.webp",
    "desc": "Agentic scientific platform creation system.",
    "tags": [
     "pharma",
@@ -556,7 +556,7 @@
   {
    "name": "Medical Slide Analyzer",
    "url": "https://slide-ma-extractor.netlify.app",
-   "shot": "screenshots/slide-ma-extractor.jpg",
+   "shot": "screenshots/slide-ma-extractor.webp",
    "desc": "Medical presentation analyzer.",
    "tags": [
     "pharma",
@@ -566,7 +566,7 @@
   {
    "name": "Insight Extractor",
    "url": "https://insightextractor.netlify.app",
-   "shot": "screenshots/insightextractor.jpg",
+   "shot": "screenshots/insightextractor.webp",
    "desc": "Medical presentation analysis.",
    "tags": [
     "pharma",
@@ -576,7 +576,7 @@
   {
    "name": "Congress AI",
    "url": "https://congressai.netlify.app",
-   "shot": "screenshots/congressai.jpg",
+   "shot": "screenshots/congressai.webp",
    "desc": "Conference agenda analyzer for congress planning.",
    "tags": [
     "pharma"
@@ -585,8 +585,8 @@
   {
    "name": "Web Test Viv (Hydroponics)",
    "url": "https://webtestviv.netlify.app",
-   "shot": "screenshots/webtestviv.jpg",
-   "desc": "Artisan hydroponics — research & cultivation.",
+   "shot": "screenshots/webtestviv.webp",
+   "desc": "Artisan hydroponics \u2014 research & cultivation.",
    "tags": [
     "experiment"
    ]
@@ -594,7 +594,7 @@
   {
    "name": "V-Line Editor",
    "url": "https://vlineditor.netlify.app",
-   "shot": "screenshots/vlineditor.jpg",
+   "shot": "screenshots/vlineditor.webp",
    "desc": "Text/line editor tool.",
    "tags": [
     "utility",
@@ -604,7 +604,7 @@
   {
    "name": "Tread Bike Assignment",
    "url": "https://treadw.netlify.app",
-   "shot": "screenshots/treadw.jpg",
+   "shot": "screenshots/treadw.webp",
    "desc": "Bike assignment scheduling system.",
    "tags": [
     "utility"

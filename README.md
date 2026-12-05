@@ -25,14 +25,15 @@ node scripts/check-live.mjs my-app
 Films are made with the `brag-slim` skill: six scenes at 1920×1080, 30fps, 20.0s exactly, cuts on the beat of the bundled track, every line of copy taken from the app itself.
 
 ## What's inside
-- `server.js` — private gate: verifies a Venice API key live, then issues a signed 12-hour HttpOnly session cookie
-- `login.html` — light, single-purpose key entry screen
-- `index.html` + `app.js` — Three.js particle cosmos, scroll-driven reveals, animated counters, scramble-text hero
-- `projects.json` — the catalog: 48 live Railway deployments, each with a real screenshot
+- `server.js` — public static host: gzip, ETags/304s, per-type cache headers, range requests for films, no key gate
+- `index.html` + `app.js` — Three.js particle cosmos, scroll reveals, animated counters, scramble hero, searchable catalog
+- `projects.json` — the catalog: 30 Railway deployments plus 26 Netlify-era apps, each with a real screenshot
 - `screenshots/` — live captures of every running app
 
 ## Access
-The archive is private. Open the site, paste a Venice API key, and it is checked with a one-token call to `api.venice.ai/api/v1/chat/completions`. The key is never stored or logged; the browser only gets a signed session cookie for 12 hours. `projects.json`, `app.js` and every screenshot are served only behind that cookie.
+The archive is **public** — open the site and read it. There is no key, no cookie and no login. Old `/login` links redirect home.
+Static files are served with gzip and ETags, HTML is revalidated on every load, images cache for a day and films for a week.
+The cosmos renders at 30 fps, pauses when the tab is hidden or the canvas scrolls out of view, and is skipped entirely for `prefers-reduced-motion`.
 
 Run locally: `PORT=8080 node server.js`.
 
