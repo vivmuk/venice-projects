@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "total": 56,
  "films": [
+  {
+   "slug": "horse-harness",
+   "name": "Horse Harness (The Horse and the Harness)",
+   "made": "2026-12-05",
+   "video": "films/horse-harness.mp4",
+   "poster": "films/horse-harness.jpg",
+   "live": "https://web-production-07325.up.railway.app",
+   "tagline": "A model is the plant and the harness is the loop — an engineering read that translates every AI-agent term into control vocabulary, with tables you can argue with and a bench test you can run in an afternoon."
+  },
   {
    "slug": "cogs",
    "name": "Cogs (The Alchemist's Ledger)",
