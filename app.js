@@ -173,7 +173,7 @@
       } else {
         var t0 = performance.now();
         (function step(now) {
-          var k = Math.min((now - t0) / 1400, 1);
+          var k = Math.min((now - t0) / 900, 1);
           el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
           if (k < 1) requestAnimationFrame(step);
         })(t0);
