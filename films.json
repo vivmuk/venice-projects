@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "total": 56,
  "films": [
+  {
+   "slug": "lyriclens",
+   "name": "LyricLens",
+   "made": "2026-12-06",
+   "video": "films/lyriclens.mp4",
+   "poster": "films/lyriclens.jpg",
+   "live": "https://lyriclens-production.up.railway.app",
+   "tagline": "Paste the lyrics and LyricLens returns the shot list — a visual prompt, a motion prompt and a rendered clip for every scene, then the whole project as a zip."
+  },
   {
    "slug": "horse-harness",
    "name": "Horse Harness (The Horse and the Harness)",
