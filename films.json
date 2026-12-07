@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "total": 56,
  "films": [
+  {
+   "slug": "jevusecases",
+   "name": "jevusecases",
+   "made": "2026-12-07",
+   "video": "films/jevusecases.mp4",
+   "poster": "films/jevusecases.jpg",
+   "live": "https://jev.up.railway.app",
+   "tagline": "Twenty-two closed-answer jobs for a decision model — one state in, a typed answer out, 0.39 seconds round trip, with the code and the prompts that ask it."
+  },
   {
    "slug": "lyriclens",
    "name": "LyricLens",
