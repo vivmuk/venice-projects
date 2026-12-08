@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "total": 56,
  "films": [
+  {
+   "slug": "mimeo",
+   "name": "Mimeo · Council of Minds",
+   "made": "2026-12-08",
+   "video": "films/mimeo.mp4",
+   "poster": "films/mimeo.jpg",
+   "live": "https://expertviv.up.railway.app",
+   "tagline": "Digital twins of great minds, scored on 66 traits and convened into a council that researches live, debates with cited evidence and commits to a calibrated call."
+  },
   {
    "slug": "jevusecases",
    "name": "jevusecases",
