@@ -1,348 +1,248 @@
-/* Venice Projects — cosmos + catalog.
- * Progressive: the page is fully usable without WebGL, without motion, and
- * without the three.js CDN. */
+/* Venice Projects: menu, hero film, and the painted catalog.
+ * The page reads fully without this script except for the card grids,
+ * which are built from projects.json. */
 (function () {
   'use strict';
 
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var smallScreen = innerWidth <= 760;
 
-  /* ---------- NAV / BURGER ---------- */
-  var navBtn = document.getElementById('navBtn');
-  var navMenu = document.getElementById('navMenu');
-
+  /* ---------- MENU ---------- */
+  var btn = document.getElementById('navBtn');
+  var menu = document.getElementById('navMenu');
   function setMenu(open) {
-    if (!navBtn || !navMenu) return;
-    navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navMenu.classList.toggle('on', open);
-    navMenu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.hidden = !open;
   }
-
-  if (navBtn && navMenu) {
-    navBtn.addEventListener('click', function (e) {
+  if (btn && menu) {
+    btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      setMenu(navBtn.getAttribute('aria-expanded') !== 'true');
+      setMenu(btn.getAttribute('aria-expanded') !== 'true');
     });
-    navMenu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && navBtn.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        navBtn.focus();
-      }
+      if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); }
     });
-    document.addEventListener('click', function (e) {
-      if (navMenu.hidden) return;
-      if (!navMenu.contains(e.target) && !navBtn.contains(e.target)) setMenu(false);
-    });
-    matchMedia('(min-width: 761px)').addEventListener('change', function (e) {
-      if (e.matches) setMenu(false);
+    matchMedia('(min-width: 861px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+  }
+
+  /* ---------- HERO FILM: the painting comes alive once it is loaded ---------- */
+  var video = document.getElementById('heroVideo');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (video && !reduceMotion && !saveData) {
+    video.src = video.dataset.src;
+    video.addEventListener('canplay', function () {
+      var p = video.play();
+      if (p && p.then) p.then(function () { video.classList.add('on'); }).catch(function () {});
+    }, { once: true });
+    video.load();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) video.pause(); else if (video.classList.contains('on')) video.play().catch(function () {});
     });
   }
 
-  /* ---------- THREE.JS COSMOS (optional, paused when unseen) ---------- */
-  var holder = document.getElementById('cosmos');
-  var running = false;
-  var tick = null;
-
-  if (holder && window.THREE && !reduceMotion) {
-    try {
-      var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !smallScreen, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, smallScreen ? 1 : 1.5));
-      renderer.setSize(innerWidth, innerHeight);
-      holder.appendChild(renderer.domElement);
-
-      var scene = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 1, 1200);
-      camera.position.z = 420;
-
-      var N = smallScreen ? 800 : 1400;
-      var geo = new THREE.BufferGeometry();
-      var pos = new Float32Array(N * 3);
-      var seed = new Float32Array(N);
-      for (var i = 0; i < N; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * 1400;
-        pos[i * 3 + 1] = (Math.random() - 0.5) * 900;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * 800;
-        seed[i] = Math.random() * Math.PI * 2;
-      }
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      var mat = new THREE.PointsMaterial({ size: 2.6, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, color: 0x00e5ff });
-      var points = new THREE.Points(geo, mat);
-      scene.add(points);
-
-      var core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(150, 1),
-        new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.07 })
-      );
-      scene.add(core);
-
-      var mx = 0, my = 0, sy = 0;
-      addEventListener('pointermove', function (e) {
-        mx = (e.clientX / innerWidth - 0.5) * 2;
-        my = (e.clientY / innerHeight - 0.5) * 2;
-      }, { passive: true });
-      addEventListener('scroll', function () { sy = window.scrollY; }, { passive: true });
-      addEventListener('resize', function () {
-        camera.aspect = innerWidth / innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(innerWidth, innerHeight);
-      });
-
-      var clock = new THREE.Clock();
-      var last = 0;
-      tick = function () {
-        if (!running) return;
-        requestAnimationFrame(tick);
-        var now = performance.now();
-        // 30 fps is enough for a slow drift field and halves the GPU work
-        if (now - last < 33) return;
-        last = now;
-        var t = clock.getElapsedTime();
-        var p = geo.attributes.position.array;
-        for (var i = 0; i < N; i++) {
-          p[i * 3 + 1] += Math.sin(t * 0.6 + seed[i]) * 0.14;
-          p[i * 3] += Math.cos(t * 0.4 + seed[i]) * 0.10;
-        }
-        geo.attributes.position.needsUpdate = true;
-        points.rotation.y = t * 0.02 + mx * 0.08;
-        points.rotation.x = my * 0.05;
-        core.rotation.y = t * 0.06;
-        core.rotation.x = t * 0.03;
-        camera.position.y = -sy * 0.06;
-        camera.position.z = 420 - Math.min(sy * 0.03, 120);
-        renderer.render(scene, camera);
-      };
-
-      var play = function () {
-        if (running) return;
-        running = true;
-        requestAnimationFrame(tick);
-      };
-      var pause = function () { running = false; };
-
-      // Only animate while the canvas is on screen and the tab is visible.
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) { e.isIntersecting ? play() : pause(); });
-      }, { threshold: 0 }).observe(holder);
-      document.addEventListener('visibilitychange', function () {
-        document.hidden ? pause() : play();
-      });
-    } catch (err) {
-      // No WebGL: the gradient background stands in. Never break the page for it.
-      console.warn('cosmos disabled', err && err.message);
-    }
-  }
-
-  /* ---------- PROGRESS BAR ---------- */
-  var prog = document.getElementById('prog');
-  var rafPending = false;
-  function onScroll() {
-    if (rafPending || !prog) return;
-    rafPending = true;
-    requestAnimationFrame(function () {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-      rafPending = false;
+  /* ---------- CARDS ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var TAG_LABEL = { byok: 'Your key' };
 
-  /* ---------- REVEALS ---------- */
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
-
-  /* ---------- COUNTERS ---------- */
-  var cio = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target;
-      var target = +el.dataset.count || 0;
-      if (reduceMotion) {
-        el.textContent = target;
-      } else {
-        var t0 = performance.now();
-        (function step(now) {
-          var k = Math.min((now - t0) / 900, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(step);
-        })(t0);
-      }
-      cio.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
-
-  /* ---------- CATALOG FIRST + SEARCH / FILTER ---------- */
-  var heroEl = document.querySelector('.hero');
-  var catalogEl = document.getElementById('all');
-  if (heroEl && catalogEl) heroEl.after(catalogEl);
-
-  var cardIndex = [];
-
-  function initCatalog() {
-    var grid = document.getElementById('grid');
-    var search = document.getElementById('cat-search');
-    var chips = document.getElementById('cat-chips');
-    var result = document.getElementById('cat-result');
-    var count = document.getElementById('cat-count');
-    if (!grid || !search || !chips) return;
-
-    var cards = [].slice.call(grid.querySelectorAll('.proj'));
-    // Build each card's search string once, not on every keystroke.
-    cards.forEach(function (card) {
-      cardIndex.push({
-        el: card,
-        tags: (card.dataset.tags || '').split(' ').filter(Boolean),
-        hay: ((card.dataset.name || '') + ' ' + (card.dataset.tags || '') + ' ' + (card.textContent || '')).toLowerCase()
-      });
-    });
-
-    var active = 'all';
-
-    function apply() {
-      var q = search.value.trim().toLowerCase();
-      var visible = 0;
-      for (var i = 0; i < cardIndex.length; i++) {
-        var c = cardIndex[i];
-        var ok = (!q || c.hay.indexOf(q) !== -1) && (active === 'all' || c.tags.indexOf(active) !== -1);
-        c.el.hidden = !ok;
-        if (ok) visible++;
-      }
-      if (count) count.textContent = visible;
-      if (result) {
-        result.textContent = visible === cards.length
-          ? 'Showing all ' + cards.length + ' Railway projects'
-          : visible + ' of ' + cards.length + ' projects' +
-            (active === 'all' ? '' : ' · ' + active) +
-            (q ? ' · “' + search.value.trim() + '”' : '');
-      }
-    }
-
-    var t = null;
-    search.addEventListener('input', function () {
-      clearTimeout(t);
-      t = setTimeout(apply, 80);
-    });
-
-    chips.addEventListener('click', function (event) {
-      var button = event.target.closest('.chip');
-      if (!button) return;
-      active = button.dataset.tag || 'all';
-      chips.querySelectorAll('.chip').forEach(function (chip) {
-        chip.classList.toggle('on', chip === button);
-      });
-      apply();
-    });
-
-    apply();
-  }
-
-  /* ---------- BUILD CARDS ---------- */
-  function cardHTML(p, special) {
-    var shot = p.shot
-      ? '<div class="shot"><img loading="lazy" decoding="async" width="640" height="400" src="' + p.shot + '" alt="' + p.name + ' screenshot" onerror="this.parentElement.classList.add(\'noimg\');this.remove()"></div>'
-      : '<div class="shot noimg"></div>';
-    var badges = (p.top_pick ? '<span class="pick">★ TOP PICK</span>' : '') +
-      ((p.tags || []).indexOf('byok') !== -1 ? '<span class="byok-badge">🔑 BYOK</span>' : '') +
-      (special ? '<span class="pick">◆ FEATURED</span>' : '');
-    return badges + shot + '<div class="body"><h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
-      '<div class="tags">' + (p.tags || []).map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div></div>' +
-      '<div class="go">↗</div>';
-  }
-
-  function makeCard(p, i, special) {
+  function card(p) {
+    var tags = p.tags || [];
+    var isKey = tags.indexOf('byok') !== -1;
     var a = document.createElement('a');
-    a.className = 'proj rv' + (special ? ' special' : '');
+    a.className = 'card';
     a.href = p.url;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.dataset.name = p.name.toLowerCase();
-    a.dataset.tags = (p.tags || []).join(' ').toLowerCase();
-    a.style.transitionDelay = (i % 3 * 70) + 'ms';
-    a.innerHTML = cardHTML(p, special);
+    a.dataset.tags = tags.join(' ').toLowerCase() + (p.top_pick || p.special ? ' pick' : '');
+    a.dataset.hay = (p.name + ' ' + tags.join(' ') + ' ' + p.desc).toLowerCase();
+    var pic = p.cover
+      ? '<img class="bleed" src="' + esc(p.cover) + '" alt="" width="960" height="640" loading="lazy" decoding="async">'
+      : '';
+    a.innerHTML =
+      '<div class="pic" data-tilt>' + pic +
+        (p.top_pick || p.special ? '<span class="badge">Viv’s pick</span>' : '') +
+        (isKey ? '<span class="badge key">Your key</span>' : '') +
+      '</div>' +
+      '<h3>' + esc(p.name) + '<span class="go" aria-hidden="true">↗</span></h3>' +
+      '<p>' + esc(p.desc) + '</p>' +
+      '<div class="meta">' + tags.filter(function (t) { return t !== 'byok'; }).slice(0, 3).map(function (t) {
+        return '<span>' + esc(TAG_LABEL[t] || t) + '</span>';
+      }).join('') + '</div>';
     return a;
+  }
+
+  function fill(el, list) {
+    if (!el) return;
+    var frag = document.createDocumentFragment();
+    list.forEach(function (p) { frag.appendChild(card(p)); });
+    el.appendChild(frag);
+  }
+
+  /* ---------- SEARCH + FILTER ---------- */
+  function initFilter(total) {
+    var grid = document.getElementById('grid');
+    var q = document.getElementById('q');
+    var chips = document.getElementById('chips');
+    var result = document.getElementById('result');
+    var cards = [].slice.call(grid.querySelectorAll('.card'));
+    cards.forEach(function (c, i) { c.style.viewTransitionName = 'card-' + i; });
+    var active = 'all';
+    function apply() {
+      var term = q.value.trim().toLowerCase();
+      var n = 0;
+      cards.forEach(function (c) {
+        var tags = c.dataset.tags.split(' ');
+        var ok = (!term || c.dataset.hay.indexOf(term) !== -1) && (active === 'all' || tags.indexOf(active) !== -1);
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      result.textContent = n === total
+        ? 'Showing all ' + total + ' projects'
+        : n ? n + ' of ' + total + ' projects' : 'No projects match. Try another word or filter.';
+    }
+    var t;
+    q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(apply, 80); });
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      active = b.dataset.tag;
+      chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      // Cards glide to their new places instead of jumping.
+      if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply); else apply();
+    });
+    apply();
   }
 
   fetch('projects.json')
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      var grid = document.getElementById('grid');
-      var frag = document.createDocumentFragment();
-      (data.projects || []).forEach(function (p, i) {
-        var a = makeCard(p, i, false);
-        frag.appendChild(a);
-        io.observe(a);
-      });
-      grid.appendChild(frag);
-
-      var grid2 = document.getElementById('grid2');
-      if (grid2 && data.netlify_projects) {
-        var specials = data.netlify_projects.filter(function (p) { return p.special; });
-        var normal = data.netlify_projects.filter(function (p) { return !p.special; });
-
-        if (specials.length) {
-          var sp = document.createElement('div');
-          sp.className = 'special-row';
-          specials.forEach(function (p, i) {
-            var a = makeCard(p, i, true);
-            sp.appendChild(a);
-            io.observe(a);
-          });
-          grid2.parentNode.insertBefore(sp, grid2);
-        }
-
-        var frag2 = document.createDocumentFragment();
-        normal.forEach(function (p, i) {
-          var a = makeCard(p, i, false);
-          frag2.appendChild(a);
-          io.observe(a);
-        });
-        grid2.appendChild(frag2);
-      }
-
-      initCatalog();
-
-      // One honest count for the whole archive, so the hero stats, the catalog
-      // and the film meter cannot read as three different totals.
-      var rail = (data.projects || []).length;
-      var net = (data.netlify_projects || []).length;
-      var ac = document.getElementById('archive-count');
-      if (ac) ac.textContent = rail + ' on Railway · ' + net + ' from the Netlify era · ' + (rail + net) + ' apps in all';
+      var rail = data.projects || [];
+      var net = data.netlify_projects || [];
+      var byName = {};
+      rail.concat(net).forEach(function (p) { byName[p.name] = p; });
+      fill(document.getElementById('picksGrid'), (data.picks || []).map(function (n) { return byName[n]; }).filter(Boolean));
+      fill(document.getElementById('grid'), rail);
+      fill(document.getElementById('grid2'), net);
+      initFilter(rail.length);
+      var ac = document.getElementById('archiveCount');
+      if (ac) ac.textContent = rail.length + ' live on Railway and ' + net.length + ' from the Netlify era, each painted for this page with the Venice API.';
     })
-    .catch(function (err) { console.error('grid load failed', err); });
+    .catch(function () {
+      var r = document.getElementById('result');
+      if (r) r.textContent = 'The catalog did not load. Refresh the page to try again.';
+    });
 
-  /* ---------- HERO SCRAMBLE (skipped for reduced motion) ---------- */
-  var h1 = document.querySelector('.hero h1 .grad');
-  if (h1 && !reduceMotion) {
-    var finalText = h1.textContent;
-    var glyphs = '!<>-_\\/[]{}—=+*^?#01';
-    var frame = 0;
-    var scramble = setInterval(function () {
-      frame++;
-      h1.textContent = finalText.split('').map(function (c, i) {
-        if (c === ' ') return ' ';
-        if (frame > i * 2.2 + 6) return c;
-        return glyphs[Math.floor(Math.random() * glyphs.length)];
-      }).join('');
-      if (frame > finalText.length * 2.2 + 8) {
-        clearInterval(scramble);
-        h1.textContent = finalText;
+  /* ---------- TILT: paintings lean toward the pointer, with a raking light ---------- */
+  var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !reduceMotion) {
+    var tiltEl = null, raf = 0, last = null;
+    function paintTilt() {
+      raf = 0;
+      if (!tiltEl || !last) return;
+      var r = tiltEl.getBoundingClientRect();
+      var x = (last.clientX - r.left) / r.width, y = (last.clientY - r.top) / r.height;
+      var max = tiltEl.classList.contains('art') ? 5 : 8;
+      tiltEl.style.setProperty('--ry', ((x - 0.5) * max).toFixed(2) + 'deg');
+      tiltEl.style.setProperty('--rx', ((0.5 - y) * max).toFixed(2) + 'deg');
+      tiltEl.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      tiltEl.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    }
+    function release(el) {
+      el.classList.remove('tilting');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    }
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('[data-tilt]');
+      if (el !== tiltEl) {
+        if (tiltEl) release(tiltEl);
+        tiltEl = el;
+        if (el) el.classList.add('tilting');
       }
-    }, 34);
-    setTimeout(function () {
-      clearInterval(scramble);
-      h1.textContent = finalText;
-    }, 1800);
+      last = e;
+      if (tiltEl && !raf) raf = requestAnimationFrame(paintTilt);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { if (tiltEl) { release(tiltEl); tiltEl = null; } });
   }
+
+  /* ---------- WET BRUSH: paint pigment into the hero sky; it dries away ---------- */
+  var cv = document.getElementById('brush');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d');
+    var hint = document.getElementById('paintHint');
+    var PIGMENTS = [[60, 143, 221], [41, 82, 108], [14, 41, 66], [190, 169, 137], [179, 208, 235]];
+    var pigment = 0, wet = 0, drying = 0, prev = null, dpr = 1, painting = false;
+    function size() {
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr);
+      cv.height = Math.round(r.height * dpr);
+    }
+    size();
+    addEventListener('resize', function () { size(); });
+    function blot(x, y, rad, c, a) {
+      var g = ctx.createRadialGradient(x, y, rad * 0.1, x, y, rad);
+      // Watercolor pools pigment at its edge: lighter centre, darker rim.
+      g.addColorStop(0, 'rgba(' + c + ',' + (a * 0.45) + ')');
+      g.addColorStop(0.72, 'rgba(' + c + ',' + (a * 0.7) + ')');
+      g.addColorStop(0.9, 'rgba(' + c + ',' + a + ')');
+      g.addColorStop(1, 'rgba(' + c + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    function stroke(e) {
+      var r = cv.getBoundingClientRect();
+      var x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
+      var c = PIGMENTS[pigment].join(',');
+      var base = r.width * dpr * 0.022;
+      var steps = 1;
+      if (prev) steps = Math.max(1, Math.min(12, Math.round(Math.hypot(x - prev.x, y - prev.y) / (base * 0.6))));
+      ctx.globalCompositeOperation = 'source-over';
+      for (var i = 1; i <= steps; i++) {
+        var px = prev ? prev.x + (x - prev.x) * i / steps : x;
+        var py = prev ? prev.y + (y - prev.y) * i / steps : y;
+        blot(px + (Math.random() - 0.5) * base, py + (Math.random() - 0.5) * base, base * (0.7 + Math.random() * 0.8), c, 0.07);
+      }
+      prev = { x: x, y: y };
+      wet = 160;
+      if (!drying) drying = requestAnimationFrame(dry);
+    }
+    function dry() {
+      // Slowly lift pigment so the painting is never permanently covered.
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.018)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      if (--wet > 0 || painting) drying = requestAnimationFrame(dry);
+      else { drying = 0; ctx.clearRect(0, 0, cv.width, cv.height); }
+    }
+    var mouse = matchMedia('(hover: hover)').matches;
+    cv.addEventListener('pointerdown', function (e) {
+      painting = true; prev = null;
+      pigment = (pigment + 1) % PIGMENTS.length;
+      if (e.pointerType !== 'mouse') cv.setPointerCapture(e.pointerId);
+      stroke(e);
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (mouse && e.pointerType === 'mouse' && !reduceMotion) { stroke(e); if (hint) hint.classList.add('gone'); }
+      else if (painting) stroke(e);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { painting = false; prev = null; }); });
+    cv.addEventListener('pointerleave', function () { prev = null; painting = false; });
+  }
+
+  fetch('films.json')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var n = (d.films || []).length;
+      document.querySelectorAll('.filmcount').forEach(function (el) { el.textContent = n ? n + ' so far' : ''; });
+    })
+    .catch(function () {});
 })();
