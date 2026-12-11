@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "total": 56,
  "films": [
+  {
+   "slug": "ma1",
+   "name": "AI for Medical Affairs",
+   "made": "2026-12-11",
+   "video": "films/ma1.mp4",
+   "poster": "films/ma1.jpg",
+   "live": "https://ma1.up.railway.app",
+   "tagline": "101 AI concepts, each with a definition, a plain-English analogy, a medical-affairs use, and a demo you can run."
+  },
   {
    "slug": "vent",
    "name": "VentViv",
