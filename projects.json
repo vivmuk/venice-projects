@@ -22,14 +22,14 @@
    "name": "AI Partner",
    "url": "https://ai-partner.up.railway.app",
    "repo": "https://github.com/vivmuk/Expert-Panel",
-   "cover": "art/covers/ai-partner.webp",
    "desc": "A consulting firm on demand: a bespoke panel of up to 100 expert personas, live web and X research with citations, and agent-era Work Charts.",
    "tags": [
     "agents",
     "strategy",
     "research"
    ],
-   "top_pick": true
+   "top_pick": true,
+   "shot": "screenshots/ai-partner.webp"
   },
   {
    "name": "NutriSnap",
@@ -40,8 +40,7 @@
     "health",
     "byok"
    ],
-   "top_pick": false,
-   "cover": "art/covers/nutrisnap.webp"
+   "top_pick": false
   },
   {
    "name": "Venice Video",
@@ -53,8 +52,7 @@
     "swiss-design",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/venice-video.webp"
+   "top_pick": true
   },
   {
    "name": "Katha",
@@ -65,8 +63,7 @@
     "chat",
     "api"
    ],
-   "top_pick": false,
-   "cover": "art/covers/katha.webp"
+   "top_pick": false
   },
   {
    "name": "Messy Action",
@@ -77,8 +74,7 @@
     "archive",
     "search"
    ],
-   "top_pick": false,
-   "cover": "art/covers/messy-action.webp"
+   "top_pick": false
   },
   {
    "name": "Mystery Menu",
@@ -89,8 +85,7 @@
     "game",
     "mobile"
    ],
-   "top_pick": false,
-   "cover": "art/covers/mystery-menu.webp"
+   "top_pick": false
   },
   {
    "name": "Benchmark (ViviIndex)",
@@ -101,8 +96,7 @@
     "eval",
     "leaderboard"
    ],
-   "top_pick": false,
-   "cover": "art/covers/benchmark.webp"
+   "top_pick": false
   },
   {
    "name": "Designviv (Styles + Techniques)",
@@ -113,8 +107,7 @@
     "design",
     "agents"
    ],
-   "top_pick": true,
-   "cover": "art/covers/designviv.webp"
+   "top_pick": true
   },
   {
    "name": "ProteinLens",
@@ -126,8 +119,7 @@
     "3d",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/proteinlens.webp"
+   "top_pick": true
   },
   {
    "name": "OpenEvidence",
@@ -138,8 +130,7 @@
     "medical",
     "search"
    ],
-   "top_pick": false,
-   "cover": "art/covers/openevidence.webp"
+   "top_pick": false
   },
   {
    "name": "TrialPath (OncoMatch)",
@@ -150,8 +141,7 @@
     "medical",
     "matching"
    ],
-   "top_pick": false,
-   "cover": "art/covers/trialpath.webp"
+   "top_pick": false
   },
   {
    "name": "WildDeed",
@@ -162,8 +152,7 @@
     "nature",
     "data"
    ],
-   "top_pick": false,
-   "cover": "art/covers/wilddeed.webp"
+   "top_pick": false
   },
   {
    "name": "Gujarati Kids",
@@ -175,8 +164,7 @@
     "speech",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/gujarati-kids.webp"
+   "top_pick": true
   },
   {
    "name": "Music Viv",
@@ -188,20 +176,18 @@
     "audio",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/music-viv.webp"
+   "top_pick": true
   },
   {
    "name": "LyricLens",
    "url": "https://lyriclens-production.up.railway.app",
-   "shot": null,
+   "shot": "screenshots/lyriclens.webp",
    "desc": "Lyric analysis and visualization.",
    "tags": [
     "music",
     "nlp"
    ],
-   "top_pick": false,
-   "cover": "art/covers/lyriclens.webp"
+   "top_pick": false
   },
   {
    "name": "LogicViv",
@@ -213,8 +199,7 @@
     "games",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/logicviv.webp"
+   "top_pick": true
   },
   {
    "name": "MADarwin",
@@ -226,8 +211,7 @@
     "strategy",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/madarwin.webp"
+   "top_pick": true
   },
   {
    "name": "Cognitive Bias",
@@ -239,8 +223,7 @@
     "learning",
     "byok"
    ],
-   "top_pick": false,
-   "cover": "art/covers/cognitive-bias.webp"
+   "top_pick": false
   },
   {
    "name": "vivGPT",
@@ -250,8 +233,7 @@
    "tags": [
     "chat"
    ],
-   "top_pick": false,
-   "cover": "art/covers/vivgpt.webp"
+   "top_pick": false
   },
   {
    "name": "Fable5",
@@ -263,8 +245,7 @@
     "education",
     "byok"
    ],
-   "top_pick": true,
-   "cover": "art/covers/fable5.webp"
+   "top_pick": true
   },
   {
    "name": "Harness Engineering",
@@ -275,8 +256,7 @@
     "agents",
     "framework"
    ],
-   "top_pick": false,
-   "cover": "art/covers/harness-engineering.webp"
+   "top_pick": false
   },
   {
    "name": "AI in Action",
@@ -286,8 +266,7 @@
    "tags": [
     "showcase"
    ],
-   "top_pick": false,
-   "cover": "art/covers/ai-in-action.webp"
+   "top_pick": false
   },
   {
    "name": "Engineering Leader Academy",
@@ -297,8 +276,7 @@
    "tags": [
     "education"
    ],
-   "top_pick": false,
-   "cover": "art/covers/engineering-leader-academy.webp"
+   "top_pick": false
   },
   {
    "name": "Infinite Productivity",
@@ -308,8 +286,7 @@
    "tags": [
     "education"
    ],
-   "top_pick": false,
-   "cover": "art/covers/infinite-productivity.webp"
+   "top_pick": false
   },
   {
    "name": "Cogs",
@@ -319,8 +296,7 @@
    "tags": [
     "game"
    ],
-   "top_pick": false,
-   "cover": "art/covers/cogs.webp"
+   "top_pick": false
   },
   {
    "name": "Horse Harness",
@@ -330,8 +306,7 @@
    "tags": [
     "experiment"
    ],
-   "top_pick": false,
-   "cover": "art/covers/horse-harness.webp"
+   "top_pick": false
   },
   {
    "name": "jevusecases",
@@ -342,8 +317,7 @@
     "eval",
     "bench"
    ],
-   "top_pick": false,
-   "cover": "art/covers/jevusecases.webp"
+   "top_pick": false
   },
   {
    "name": "Expert-KDense / Sci-Research",
@@ -354,8 +328,7 @@
     "science",
     "agents"
    ],
-   "top_pick": false,
-   "cover": "art/covers/experts-kdense.webp"
+   "top_pick": false
   },
   {
    "name": "Visper",
@@ -365,8 +338,7 @@
    "tags": [
     "vision"
    ],
-   "top_pick": false,
-   "cover": "art/covers/visper.webp"
+   "top_pick": false
   },
   {
    "name": "Vent",
@@ -376,8 +348,7 @@
    "tags": [
     "wellbeing"
    ],
-   "top_pick": false,
-   "cover": "art/covers/vent.webp"
+   "top_pick": false
   },
   {
    "name": "MA1 / MA Sandbox / MA AI Learning",
@@ -388,8 +359,7 @@
     "pharma",
     "education"
    ],
-   "top_pick": false,
-   "cover": "art/covers/ma1.webp"
+   "top_pick": false
   }
  ],
  "netlify_projects": [
@@ -403,8 +373,7 @@
     "tooling",
     "byok"
    ],
-   "special": true,
-   "cover": "art/covers/promptoptimizer.webp"
+   "special": true
   },
   {
    "name": "V/GEN (imagegenviv)",
@@ -415,8 +384,7 @@
     "image",
     "early",
     "byok"
-   ],
-   "cover": "art/covers/imagegenviv.webp"
+   ]
   },
   {
    "name": "MultiGen",
@@ -427,8 +395,7 @@
     "byok",
     "studio"
    ],
-   "special": true,
-   "cover": "art/covers/multigen.webp"
+   "special": true
   },
   {
    "name": "Ghibli Celebration Generator",
@@ -439,8 +406,7 @@
     "image",
     "birthday",
     "byok"
-   ],
-   "cover": "art/covers/ghibli-celebration.webp"
+   ]
   },
   {
    "name": "Sora 2 Prompt Assistant",
@@ -451,8 +417,7 @@
     "video",
     "prompts",
     "byok"
-   ],
-   "cover": "art/covers/sora2.webp"
+   ]
   },
   {
    "name": "Venice Web Scraper",
@@ -462,8 +427,7 @@
    "tags": [
     "tools",
     "byok"
-   ],
-   "cover": "art/covers/scrapeviv.webp"
+   ]
   },
   {
    "name": "The New Work Chart",
@@ -472,8 +436,7 @@
    "desc": "AI-era org-chart rethink tool.",
    "tags": [
     "career"
-   ],
-   "cover": "art/covers/workchart.webp"
+   ]
   },
   {
    "name": "MacroLens (Zepviv)",
@@ -482,8 +445,7 @@
    "desc": "Smart nutrition tracking.",
    "tags": [
     "health"
-   ],
-   "cover": "art/covers/zepviv.webp"
+   ]
   },
   {
    "name": "A-Calorie",
@@ -493,8 +455,7 @@
    "tags": [
     "health",
     "vision"
-   ],
-   "cover": "art/covers/acalorie.webp"
+   ]
   },
   {
    "name": "Article-to-Podcast",
@@ -505,8 +466,7 @@
     "audio",
     "tts",
     "byok"
-   ],
-   "cover": "art/covers/audioviv.webp"
+   ]
   },
   {
    "name": "YouTube Transcriber",
@@ -515,8 +475,7 @@
    "desc": "Video transcript extraction and analysis.",
    "tags": [
     "transcript"
-   ],
-   "cover": "art/covers/scriptviv.webp"
+   ]
   },
   {
    "name": "Mindful Leader",
@@ -526,8 +485,7 @@
    "tags": [
     "coaching",
     "byok"
-   ],
-   "cover": "art/covers/leaderviv.webp"
+   ]
   },
   {
    "name": "Field Medical Trainer",
@@ -537,8 +495,7 @@
    "tags": [
     "pharma",
     "training"
-   ],
-   "cover": "art/covers/fmaitrainer.webp"
+   ]
   },
   {
    "name": "Children's Book Generator (v1)",
@@ -547,8 +504,7 @@
    "desc": "KinderQuill's direct ancestor — the first children's book generator.",
    "tags": [
     "flagship-lineage"
-   ],
-   "cover": "art/covers/childrenbook.webp"
+   ]
   },
   {
    "name": "GPT-5 Capability Explorer",
@@ -557,8 +513,7 @@
    "desc": "Interactive capability explorer.",
    "tags": [
     "research"
-   ],
-   "cover": "art/covers/gpt5v.webp"
+   ]
   },
   {
    "name": "GenAI Chutney",
@@ -569,8 +524,7 @@
     "education",
     "byok"
    ],
-   "special": true,
-   "cover": "art/covers/genaiclass.webp"
+   "special": true
   },
   {
    "name": "GenAI Medical Affairs",
@@ -580,8 +534,7 @@
    "tags": [
     "pharma",
     "education"
-   ],
-   "cover": "art/covers/genaima.webp"
+   ]
   },
   {
    "name": "AI in Clinical Trials",
@@ -591,8 +544,7 @@
    "tags": [
     "pharma",
     "education"
-   ],
-   "cover": "art/covers/clinai.webp"
+   ]
   },
   {
    "name": "Agentic Ad Board",
@@ -602,8 +554,7 @@
    "tags": [
     "pharma",
     "agents"
-   ],
-   "cover": "art/covers/agenticadboard.webp"
+   ]
   },
   {
    "name": "Scientific Platform Creator",
@@ -613,8 +564,7 @@
    "tags": [
     "pharma",
     "agents"
-   ],
-   "cover": "art/covers/scientificplatform.webp"
+   ]
   },
   {
    "name": "Medical Slide Analyzer",
@@ -624,8 +574,7 @@
    "tags": [
     "pharma",
     "vision"
-   ],
-   "cover": "art/covers/slide-ma-extractor.webp"
+   ]
   },
   {
    "name": "Insight Extractor",
@@ -635,8 +584,7 @@
    "tags": [
     "pharma",
     "byok"
-   ],
-   "cover": "art/covers/insightextractor.webp"
+   ]
   },
   {
    "name": "Congress AI",
@@ -645,8 +593,7 @@
    "desc": "Conference agenda analyzer for congress planning.",
    "tags": [
     "pharma"
-   ],
-   "cover": "art/covers/congressai.webp"
+   ]
   },
   {
    "name": "Web Test Viv (Hydroponics)",
@@ -655,8 +602,7 @@
    "desc": "Artisan hydroponics — research & cultivation.",
    "tags": [
     "experiment"
-   ],
-   "cover": "art/covers/webtestviv.webp"
+   ]
   },
   {
    "name": "V-Line Editor",
@@ -666,8 +612,7 @@
    "tags": [
     "utility",
     "byok"
-   ],
-   "cover": "art/covers/vlineditor.webp"
+   ]
   },
   {
    "name": "Tread Bike Assignment",
@@ -676,8 +621,7 @@
    "desc": "Bike assignment scheduling system.",
    "tags": [
     "utility"
-   ],
-   "cover": "art/covers/treadw.webp"
+   ]
   }
  ],
  "partner": {
@@ -685,7 +629,8 @@
   "url": "https://ai-partner.up.railway.app",
   "repo": "https://github.com/vivmuk/Expert-Panel",
   "desc": "A consulting firm on demand: a bespoke panel of up to 100 expert personas, live web and X research with citations, and agent-era Work Charts.",
-  "tag": "Consulting firm on demand"
+  "tag": "Consulting firm on demand",
+  "shot": "screenshots/ai-partner.webp"
  },
  "picks": [
   "Prompt Optimizer",

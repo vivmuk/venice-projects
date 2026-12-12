@@ -4,393 +4,310 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Venice Projects</title>
-<meta name="description" content="Every app, agent, game and course built on the Venice API over eighteen months, painted in watercolor on linen. Featuring KinderQuill and AI Partner.">
+<meta name="description" content="Every app, agent, game and course built on the Venice API over eighteen months. Watch each one assemble from a field of stars, three at a time.">
 <meta name="theme-color" content="#0A121A">
 <meta property="og:title" content="Venice Projects">
-<meta property="og:description" content="Ninety-some live apps built on the Venice API. Two flagships: KinderQuill and AI Partner.">
+<meta property="og:description" content="Ninety-some live apps built on the Venice API, led by KinderQuill and AI Partner.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="art/hero/lagoon-1600.webp">
-<meta name="claude:search" content="Venice Projects, a portfolio of every app built on the Venice API, painted in watercolor on linen. Visitors meet two flagships, KinderQuill and AI Partner, then browse and filter a painted catalog of ninety-some live apps. Dark Venetian blue gallery with an animated lagoon hero you can paint on.">
-<link rel="icon" href="brand/venice-keys-deep-blue.svg" type="image/svg+xml">
+<meta property="og:image" content="screenshots/childrensbook2.webp">
+<meta name="claude:search" content="Venice Projects, a portfolio of every app built on the Venice API. A dark starfield of drifting particles gathers into dot drawings of each app's screenshot as you scroll, three apps at a time, before the real screenshot resolves. Led by KinderQuill and AI Partner, with a searchable index of all apps.">
+<link rel="icon" href="brand/venice-keys-off-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="art/hero/lagoon-poster.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<noscript><style>.frame img{opacity:1!important;filter:none!important;transform:none!important}.state{display:none}</style></noscript>
 <style>
-/* The archive as a Venetian atelier at night: watercolor-on-linen paintings hang on the Venice
-   palette's midnight and deep blue. Bodoni for display (Venice was Europe's great print city),
-   Hanken Grotesk for reading, Plex Mono for labels. Colors are the official Venice brand palette. */
+/* A night sky over the Venice palette. One fixed field of particles sits behind the page;
+   as each stage reaches the middle of the screen the particles gather into dot drawings
+   of that stage's screenshots, then the real screenshots resolve.
+   Brand: Venice DESIGN.md. Midnight Blue ground, Off White type, Venetian Blue (dark mode)
+   only for actions. Canela and Aeonik are licensed faces, so Instrument Serif, Instrument Sans
+   and Geist Mono stand in at the brand's type scale. Sentence case throughout. */
 :root{
-  --midnight:#0A121A; --deep:#0E2942; --sea-dark:#080F16; --neutral-dark:#151F28;
-  --mid-sea:#29526C; --sea-light:#B3D0EB; --venetian:#3C8FDD;
-  --stucco:#BEA989; --stucco-light:#6E6B5F; --off:#F7F5ED;
-  --ink:var(--off); --dim:#a9b6c2; --faint:#6f7f8d; --line:rgba(247,245,237,.12);
-  --display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
-  --sans:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-  --gutter:max(18px,env(safe-area-inset-left,0px));
-  --gutter-r:max(18px,env(safe-area-inset-right,0px));
-  --wrap:1280px;
+  --midnight:#0A121A; --sea-dark:#080F16; --neutral-dark:#151F28; --deep:#0E2942;
+  --off:#F7F5ED; --sea-light:#B3D0EB; --mid-sea:#29526C; --stucco:#BEA989; --gray:#6E7176;
+  --venetian:#125DA3; --venetian-hi:#3C8FDD;
+  --dim:#A7B3BF; --faint:#6E7A86; --line:rgba(247,245,237,.11); --panel:rgba(21,31,40,.55);
+  --display:'Instrument Serif','Canela',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans','Aeonik',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'Geist Mono','Aeonik Fono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
   color-scheme:dark;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--midnight);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.95 .05' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='240' height='240' filter='url(%23a)'/><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.05 .95' numOctaves='2' seed='8'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .45 0'/></filter><rect width='240' height='240' filter='url(%23b)'/></svg>")}
-main,header,footer,section{position:relative;z-index:1}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--midnight);color:var(--off);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+header,main,footer{position:relative;z-index:1}
 a{color:inherit}
-img,video{display:block;max-width:100%}
+img{display:block;max-width:100%}
 ::selection{background:var(--venetian);color:var(--off)}
-:focus-visible{outline:2px solid var(--venetian);outline-offset:3px;border-radius:2px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
-.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--stucco)}
-h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--venetian-hi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.cap{font-family:var(--mono);font-size:12px;line-height:1.3;color:var(--faint);letter-spacing:.01em}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:-.005em}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:16px;top:12px;z-index:90;background:var(--off);color:var(--deep);padding:10px 14px;font-family:var(--mono);font-size:12px}
+.skip:focus{left:16px;top:12px;z-index:99;background:var(--off);color:var(--deep);padding:10px 14px;border-radius:6px}
 
-/* ---------- NAV ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);background:rgba(10,18,26,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-family:var(--display);font-size:21px;text-decoration:none;white-space:nowrap}
-.brand i{color:var(--stucco)}
-.links{display:flex;align-items:center;gap:2px}
-.links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:9px 12px;border-radius:99px;transition:color .2s,background .2s}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(10,18,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--display);font-size:24px;text-decoration:none}
+.links{display:flex;align-items:center;gap:4px}
+.links a{font-size:14px;color:var(--dim);text-decoration:none;padding:8px 12px;border-radius:99px;transition:color .2s,background .2s}
 .links a:hover{color:var(--off);background:rgba(247,245,237,.06)}
-.built{display:inline-flex;align-items:center;margin-left:10px}
-.built img{height:30px;width:auto}
-.burger{display:none;align-items:center;gap:9px;background:none;border:1px solid var(--line);color:var(--off);font:500 11px/1 var(--mono);letter-spacing:.16em;padding:0 14px;min-height:42px;border-radius:99px;cursor:pointer}
-.burger span{width:15px;height:1.5px;background:currentColor;position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:15px;height:1.5px;background:currentColor}
-.burger span::before{top:-5px}.burger span::after{top:5px}
-.menu{position:fixed;left:0;right:0;top:calc(60px + env(safe-area-inset-top,0px));z-index:59;background:var(--sea-dark);border-bottom:1px solid var(--line);padding:6px var(--gutter-r) 18px var(--gutter)}
-.menu a{display:flex;justify-content:space-between;gap:12px;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px}
-.menu a:last-child{border-bottom:0}
-.menu small{display:block;color:var(--faint);font-size:13px}
+.links .built{margin-left:8px;padding:4px}
+.links .built img{height:30px;width:auto}
+.burger{display:none;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--off);font:500 14px/1 var(--sans);padding:0 16px;min-height:42px;border-radius:99px;cursor:pointer}
+.menu{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));z-index:49;background:var(--sea-dark);border-bottom:1px solid var(--line);padding:4px var(--gr) 16px var(--gl)}
+.menu a{display:flex;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px}
+.menu a:last-child{border:0}
 @media(max-width:860px){.links{display:none}.burger{display:inline-flex}}
 
-/* ---------- HERO ---------- */
-.hero{padding-top:calc(60px + env(safe-area-inset-top,0px))}
-.canvas{position:relative;max-width:1560px;margin:0 auto;padding:clamp(10px,2vw,28px) var(--gutter-r) 0 var(--gutter)}
-.canvas .frame{position:relative;aspect-ratio:1470/630;touch-action:pan-y;width:100%}
-.canvas video,.canvas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.canvas video{opacity:0;transition:opacity 1.2s ease}
-.canvas video.on{opacity:1}
-#brush{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;cursor:crosshair}
-.paint-hint{position:absolute;right:4%;bottom:7%;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);background:rgba(247,245,237,.72);padding:6px 11px;border-radius:99px;pointer-events:none;transition:opacity .6s}
-.paint-hint.gone{opacity:0}
-@media(hover:none){.paint-hint{display:none}}
-.title{position:absolute;left:0;right:0;top:9%;text-align:center;color:var(--deep);pointer-events:none;padding:0 6%}
-.title .kicker{color:var(--mid-sea)}
-.title h1{font-size:clamp(46px,8.2vw,132px);line-height:.92;margin-top:.12em;letter-spacing:-.02em}
-.title h1 i{font-weight:400}
-.hero-copy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
-.lede{font-family:var(--display);font-size:clamp(22px,2.4vw,32px);line-height:1.32;color:var(--off)}
-.lede em{color:var(--stucco)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s,border-color .25s,color .25s}
-.btn.solid{background:var(--off);color:var(--deep);font-weight:500}
-.btn.solid:hover{background:#fff;transform:translateY(-2px)}
-.btn.line{border:1px solid rgba(247,245,237,.28);color:var(--off)}
-.btn.line:hover{border-color:var(--off)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;border-top:1px solid var(--line);padding-top:22px}
-.stat b{display:block;font-family:var(--display);font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
-.stat span{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-@media(max-width:900px){
-  .hero-copy{grid-template-columns:1fr}
-  .title{position:static;color:var(--off);padding:26px 0 0;text-align:left}
-  .title .kicker{color:var(--stucco)}
-  .title h1{font-size:clamp(48px,14vw,84px)}
-  .canvas{padding-left:0;padding-right:0}
-  .hero-copy{padding-top:22px}
-  .hero .titlewrap{padding-left:var(--gutter);padding-right:var(--gutter-r)}
-}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:72px}
+.hero h1{font-size:clamp(52px,8.4vw,112px);line-height:.96;max-width:11ch;margin-top:22px}
+.hero h1 em{font-style:italic;color:var(--sea-light)}
+.hero .sub{max-width:520px;margin-top:26px;font-size:18px;color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;font:500 15px/1 var(--sans);text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.btn.primary{background:var(--venetian);color:var(--off)}
+.btn.primary:hover{background:#1769b6;transform:translateY(-1px)}
+.btn.ghost{border:1px solid rgba(247,245,237,.24);color:var(--off)}
+.btn.ghost:hover{border-color:var(--off)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:56px}
+.facts div{display:flex;flex-direction:column;gap:2px}
+.facts b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:600px){.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.cue{margin-top:64px;display:flex;align-items:center;gap:12px}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--sea-light),transparent);display:block;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
 
-/* ---------- FLAGSHIPS ---------- */
-.flag-intro{padding-top:clamp(40px,7vw,100px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.flag-intro h2{font-size:clamp(38px,5.4vw,76px);line-height:1}
-.flag-intro h2 i{color:var(--stucco)}
-.flag-intro p{max-width:420px;color:var(--dim)}
-.flag{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:center;padding-block:clamp(40px,6vw,90px)}
-.flag+.flag{border-top:1px solid var(--line)}
-.flag.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
-.flag.flip .art{order:2}
-.art{display:block;position:relative;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-[data-tilt]::after{content:"";position:absolute;inset:4%;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;background:radial-gradient(40% 50% at var(--mx,50%) var(--my,50%),rgba(255,248,225,.75),transparent 70%)}
-[data-tilt].tilting::after{opacity:1}
-[data-tilt].tilting{transition:transform .08s linear}
-.art img{width:100%;height:auto;aspect-ratio:2528/1696;filter:drop-shadow(0 34px 50px rgba(0,0,0,.6))}
-.flag .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);background:var(--stucco);padding:6px 12px;border-radius:99px}
-.flag h3{font-size:clamp(46px,6vw,92px);line-height:.95;margin-top:18px}
-.flag h3 i{color:var(--sea-light)}
-.flag .say{margin-top:18px;font-size:17px;color:var(--dim);max-width:520px}
-.flag .say b{color:var(--off);font-weight:500}
-.uses{margin-top:26px;border-top:1px solid var(--line)}
-.uses div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.uses dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--stucco);padding-top:3px}
-.uses dd{color:var(--off)}
-.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.modes span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--sea-light);border:1px solid rgba(179,208,235,.28);border-radius:99px;padding:5px 11px}
-.flag .cta{margin-top:30px}
-@media(max-width:900px){.flag,.flag.flip{grid-template-columns:1fr}.flag.flip .art{order:0}.uses div{grid-template-columns:1fr;gap:2px}}
+/* section heads */
+.head{padding-top:clamp(90px,12vw,160px);padding-bottom:12px;max-width:720px}
+.head h2{font-size:clamp(40px,5vw,64px);line-height:1;margin-top:14px}
+.head p{margin-top:18px;color:var(--dim);font-size:17px;max-width:560px}
 
-/* ---------- ORIGIN ---------- */
-.band{background:var(--deep)}
-.origin{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,5vw,72px);align-items:center;padding-block:clamp(44px,6vw,84px)}
-.origin img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
-.origin h2{font-size:clamp(32px,4vw,54px);line-height:1.04;margin-top:12px}
-.origin p{margin-top:16px;color:var(--sea-light);max-width:560px}
-.origin a.more{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--off);text-underline-offset:5px}
-@media(max-width:820px){.origin{grid-template-columns:1fr}}
+/* frames: where the particles gather and the screenshot resolves */
+.frame{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(rgba(179,208,235,.07) 1px,transparent 1.2px) 0 0/14px 14px,rgba(8,15,22,.45)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;filter:blur(14px) saturate(.4);transform:scale(1.02);
+  transition:opacity 1.1s ease var(--d,0s),filter 1.6s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform 1.6s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.formed .frame img{opacity:1;filter:none;transform:none}
+.state{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 9px;border-radius:99px;background:rgba(10,18,26,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:400 12px/1.3 var(--mono);color:var(--sea-light);transition:opacity .6s ease calc(var(--d,0s) + 1.4s)}
+.state i{width:6px;height:6px;border-radius:50%;background:var(--sea-light);animation:blink 1s steps(2) infinite}
+.state .live{display:none}
+.formed .state{opacity:0}
+.formed .state .live{display:inline}
+.formed .state .wip{display:none}
+@keyframes blink{50%{opacity:.25}}
 
-/* ---------- SECTIONS + CARDS ---------- */
-.section{padding-block:clamp(56px,8vw,110px)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:18px 30px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,44px)}
-.sec-head h2{font-size:clamp(36px,4.8vw,66px);line-height:1;margin-top:10px}
-.sec-head h2 i{color:var(--stucco)}
-.sec-head p{max-width:460px;color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:clamp(28px,3vw,44px) clamp(18px,2.4vw,32px)}
-.card{display:flex;flex-direction:column;text-decoration:none;min-width:0}
-.card .pic{position:relative;aspect-ratio:3/2;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.card .pic img{width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;filter:drop-shadow(0 18px 26px rgba(0,0,0,.5)) saturate(.95)}
-.card:hover .pic img{transform:translateY(-6px) rotate(-.6deg);filter:drop-shadow(0 28px 34px rgba(0,0,0,.65)) saturate(1.08)}
-.card h3{font-size:24px;line-height:1.15;margin-top:14px;display:flex;align-items:baseline;gap:10px}
-.card h3 .go{font-family:var(--mono);font-size:13px;color:var(--faint);transition:color .2s,transform .2s}
-.card:hover h3 .go{color:var(--off);transform:translate(2px,-2px)}
-.card p{margin-top:6px;font-size:14.5px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.badge{position:absolute;top:7%;left:5%;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--deep);color:var(--stucco);border:1px solid rgba(190,169,137,.5)}
-.badge.key{left:auto;right:5%;color:var(--sea-light);border-color:rgba(179,208,235,.45)}
+/* flagships */
+.flag{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:100svh;padding-block:10vh}
+.flag.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.flag.flip .frame{order:2}
+.flag .frame{border-radius:16px;box-shadow:0 40px 120px -50px rgba(18,93,163,.55)}
+.tag{display:inline-block;font:400 12px/1.3 var(--mono);color:var(--stucco);border:1px solid rgba(190,169,137,.4);border-radius:99px;padding:5px 11px}
+.flag h3{font-size:clamp(48px,6vw,80px);line-height:.96;margin-top:18px}
+.flag .say{margin-top:18px;color:var(--dim);font-size:17px}
+.uses{margin-top:24px;border-top:1px solid var(--line)}
+.uses div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.uses dt{font:400 12px/1.6 var(--mono);color:var(--faint)}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.modes span{font:400 12px/1.3 var(--mono);color:var(--sea-light);border:1px solid rgba(179,208,235,.22);border-radius:99px;padding:5px 10px}
+@media(max-width:900px){.flag,.flag.flip{grid-template-columns:1fr;min-height:auto;padding-block:56px}.flag.flip .frame{order:0}.uses div{grid-template-columns:1fr;gap:0}}
 
-/* picks: four larger, horizontal on phones */
-.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
-.picks .card h3{font-size:27px}
-@media(max-width:980px){.picks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}.picks .card{scroll-snap-align:start}}
+/* trios */
+.trio{min-height:96svh;display:flex;flex-direction:column;justify-content:center;padding-block:8vh}
+.trio .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.trio .meta h3{font-size:28px;line-height:1.04}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.card{display:flex;flex-direction:column;text-decoration:none;min-width:0;border-radius:14px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-4px)}
+.card:hover .frame{border-color:rgba(179,208,235,.35)}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:16px}
+.card h4{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.04;min-width:0}
+.card .go{font-size:14px;color:var(--sea-light);white-space:nowrap;opacity:.7;transition:opacity .2s}
+.card:hover .go{opacity:1}
+.card p{margin-top:6px;color:var(--dim);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.pick{position:absolute;top:10px;left:10px;font:400 11.5px/1.3 var(--mono);background:rgba(10,18,26,.8);color:var(--stucco);padding:4px 9px;border-radius:99px;border:1px solid rgba(190,169,137,.35);z-index:2}
+.key{position:absolute;top:10px;right:10px;font:400 11.5px/1.3 var(--mono);background:rgba(10,18,26,.8);color:var(--sea-light);padding:4px 9px;border-radius:99px;border:1px solid rgba(179,208,235,.3);z-index:2}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+@media(max-width:900px){.cards,.cards.two{grid-template-columns:1fr;max-width:none}.trio{min-height:auto;padding-block:44px}}
 
-/* catalog tools */
-.tools{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:20;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-bottom:26px;background:rgba(10,18,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.search{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid rgba(247,245,237,.18);border-radius:99px;padding:0 16px;color:var(--dim)}
+/* index */
+.tools{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;margin-top:22px;background:rgba(10,18,26,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.search{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid rgba(247,245,237,.18);border-radius:99px;padding:0 16px;color:var(--faint)}
 .search:focus-within{border-color:var(--sea-light)}
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--off);font:400 15px/1 var(--sans);padding:13px 0}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--off);font:400 16px/1 var(--sans);padding:12px 0}
 .search input::placeholder{color:var(--faint)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(247,245,237,.18);background:none;color:var(--dim);font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-.chip:hover{color:var(--off);border-color:rgba(247,245,237,.4)}
-.chip[aria-pressed="true"]{background:var(--off);color:var(--deep);border-color:var(--off)}
-.result{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:-12px 0 22px}
-@media(max-width:700px){.chips{flex:1 1 100%}}
+.chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(247,245,237,.16);background:none;color:var(--dim);font:500 14px/1 var(--sans);cursor:pointer}
+.chip:hover{color:var(--off)}
+.chip[aria-pressed="true"]{background:var(--off);border-color:var(--off);color:var(--deep)}
+.count{margin:14px 0 6px}
+.rows{list-style:none}
+.rows a{display:grid;grid-template-columns:88px minmax(0,1.1fr) minmax(0,2fr) auto;gap:18px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.rows a:hover{background:rgba(247,245,237,.03)}
+.rows img{width:88px;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line)}
+.rows b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1}
+.rows span.d{color:var(--dim);font-size:14.5px}
+.rows span.g{color:var(--sea-light);font-size:14px}
+@media(max-width:760px){.chips{flex:1 1 100%}.rows a{grid-template-columns:72px minmax(0,1fr) auto}.rows img{width:72px}.rows span.d{grid-column:2/3}.rows a>*:nth-child(3){display:none}}
 
-/* ---------- FILMS + VENICE ---------- */
-.films{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-block:clamp(36px,5vw,60px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.films h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05}
-.films p{color:var(--dim);margin-top:8px}
-.venice{background:var(--deep);text-align:center;padding-block:clamp(70px,10vw,140px)}
-.venice .lockup{width:clamp(150px,18vw,220px);height:auto;margin:0 auto}
-.venice p{max-width:560px;margin:clamp(56px,7vw,90px) auto 0;font-family:var(--display);font-size:clamp(20px,2.2vw,28px);line-height:1.4;color:var(--off)}
+/* closing */
+.films{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:clamp(80px,10vw,130px);padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.films h2{font-size:clamp(32px,3.6vw,48px);line-height:1.04}
+.films p{color:var(--dim);margin-top:6px}
+.venice{text-align:center;padding-block:clamp(110px,14vw,180px)}
+.venice img{width:clamp(150px,16vw,210px);height:auto;margin:0 auto}
+.venice p{max-width:560px;margin:clamp(70px,8vw,110px) auto 0;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.2}
 .venice .cta{justify-content:center}
-footer{padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--faint)}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--dim)}
 
-/* Every painting is cut along a torn-linen edge so its white paper margin never shows on the dark page. */
-.canvas .frame,.art,.card .pic,.origin img{-webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-[id]{scroll-margin-top:84px}
-/* Paintings bleed onto the linen as they scroll into view, like a wet wash spreading. */
-@supports (animation-timeline:view()) and ((mask-size:10%) or (-webkit-mask-size:10%)){
-  @media(prefers-reduced-motion:no-preference){
-    .bleed{-webkit-mask-image:var(--blot);mask-image:var(--blot);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 50%;mask-position:50% 50%;
-      animation:bleed linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
-    @keyframes bleed{from{-webkit-mask-size:0% 0%;mask-size:0% 0%}to{-webkit-mask-size:330% 330%;mask-size:330% 330%}}
-  }
-}
-:root{--torn:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'><filter id='t' x='-10%25' y='-10%25' width='120%25' height='120%25'><feTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='7'/></filter><rect x='9' y='8' width='282' height='184' filter='url(%23t)'/></svg>");--blot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='f' x='-30%25' y='-30%25' width='160%25' height='160%25'><feTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='7'/><feDisplacementMap in='SourceGraphic' scale='46'/></filter><circle cx='100' cy='100' r='62' filter='url(%23f)'/></svg>")}
-::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i,.state i{animation:none}.frame img{transition:none}}
+.still .frame img{opacity:1;filter:none;transform:none}
+.still .state{display:none}
 </style>
 </head>
 <body>
-<a class="skip" href="#all">Skip to the catalog</a>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<a class="skip" href="#index">Skip to the list of apps</a>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="/">Venice <i>Projects</i></a>
+    <a class="brand" href="/">Venice projects</a>
     <nav class="links" aria-label="Sections">
       <a href="#flagships">Flagships</a>
-      <a href="#picks">Picks</a>
-      <a href="#all">Catalog</a>
-      <a href="#netlify">Netlify era</a>
-      <a href="/films">Films <span class="filmcount"></span></a>
-      <a class="built" href="https://venice.ai" target="_blank" rel="noopener" aria-label="Built in Venice"><img src="brand/built-in-venice-light.svg" alt="Built in Venice" width="65" height="30"></a>
+      <a href="#catalog">Catalog</a>
+      <a href="#index">Find an app</a>
+      <a href="/films">Films</a>
+      <a class="built" href="https://venice.ai" target="_blank" rel="noopener"><img src="brand/built-in-venice-light.svg" alt="Built in Venice" width="65" height="30"></a>
     </nav>
-    <button class="burger" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu"><span aria-hidden="true"></span>Menu</button>
+    <button class="burger" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu">Menu</button>
   </div>
 </header>
 <div class="menu" id="navMenu" hidden>
-  <a href="#flagships"><span>The flagships<small>KinderQuill and AI Partner</small></span>→</a>
-  <a href="#picks"><span>Viv's picks<small>Four to open first</small></span>→</a>
-  <a href="#all"><span>The catalog<small>Everything live on Railway</small></span>→</a>
-  <a href="#netlify"><span>The Netlify era<small>Where it started</small></span>→</a>
-  <a href="/films"><span>Launch films<small>A short film for every app</small></span><span class="filmcount"></span></a>
+  <a href="#flagships">Flagships <span>→</span></a>
+  <a href="#catalog">Catalog <span>→</span></a>
+  <a href="#index">Find an app <span>→</span></a>
+  <a href="/films">Launch films <span>→</span></a>
 </div>
 
 <main>
-<section class="hero">
-  <div class="canvas">
-    <div class="frame">
-      <img src="art/hero/lagoon-poster.webp" alt="Watercolor on linen of the Venetian lagoon at first light, a gondola crossing gold water below the domes of the Salute and the Campanile" width="1470" height="630" fetchpriority="high">
-      <video id="heroVideo" muted loop playsinline preload="none" poster="art/hero/lagoon-poster.webp" aria-hidden="true" tabindex="-1" data-src="art/hero/lagoon-loop.mp4"></video>
-      <canvas id="brush" aria-hidden="true"></canvas>
-      <span class="paint-hint" id="paintHint">Move over the painting to add color</span>
+  <section class="hero wrap" aria-labelledby="title">
+    <p class="cap">Built on the Venice API, 2025 to 2026</p>
+    <h1 id="title">Every app I have built on <em>Venice</em></h1>
+    <p class="sub">One API key and eighteen months of building. Scroll, and each project assembles out of the stars, three at a time.</p>
+    <div class="cta">
+      <a class="btn primary" href="#flagships">Start with the flagships</a>
+      <a class="btn ghost" href="#index">Find an app</a>
     </div>
-    <div class="titlewrap">
-      <div class="title">
-        <div class="kicker">Built on the Venice API · 2025 – 2026</div>
-        <h1>Venice <i>Projects</i></h1>
-      </div>
+    <div class="facts" aria-label="The archive in numbers">
+      <div><b id="nApps">90</b><span class="cap">live apps and counting</span></div>
+      <div><b>100</b><span class="cap">GitHub repos</span></div>
+      <div><b>130</b><span class="cap">deployments</span></div>
+      <div><b>18</b><span class="cap">months</span></div>
     </div>
-  </div>
-  <div class="wrap hero-copy">
-    <div>
-      <p class="lede">One API key, eighteen months, and every app, agent, game and course below. Each one runs on <em>Venice</em>: its text, image, video, voice and search models, privately.</p>
-      <div class="cta">
-        <a class="btn solid" href="#flagships">Meet the flagships</a>
-        <a class="btn line" href="#all">Browse all projects</a>
-      </div>
-    </div>
-    <div class="stats" aria-label="The archive in numbers">
-      <div class="stat"><b>90</b><span>Live apps and counting</span></div>
-      <div class="stat"><b>86</b><span>Railway projects</span></div>
-      <div class="stat"><b>100</b><span>GitHub repos</span></div>
-      <div class="stat"><b>130</b><span>Deployments</span></div>
-      <div class="stat"><b>20</b><span>Bring your own key</span></div>
-      <div class="stat"><b>18</b><span>Months</span></div>
-    </div>
-  </div>
-</section>
+    <div class="cue cap"><i></i>Scroll to watch them assemble</div>
+  </section>
 
-<section id="flagships">
-  <div class="wrap">
-    <div class="flag-intro">
-      <div><div class="kicker">The flagships</div><h2>Two projects <i>carry</i> the story</h2></div>
-      <p>One is for the end of a child's day. The other replaces a consulting engagement. Both are built end to end on Venice.</p>
+  <section id="flagships" class="wrap">
+    <div class="head">
+      <p class="cap">The flagships</p>
+      <h2>Two projects carry the story</h2>
+      <p>One is for the end of a child's day. The other replaces a consulting engagement. Both run on Venice from end to end.</p>
     </div>
 
-    <article class="flag">
-      <a class="art" data-tilt href="https://kinderquill.up.railway.app" target="_blank" rel="noopener" aria-label="Open KinderQuill"><img class="bleed" src="art/flagship/kinderquill.webp" alt="Watercolor of a child asleep under a patchwork quilt while a glowing storybook releases paper boats, a fox and a gondola into the night" width="2528" height="1696" loading="lazy" decoding="async"></a>
+    <article class="flag" data-stage>
+      <a class="frame" data-frame href="https://kinderquill.up.railway.app" target="_blank" rel="noopener" aria-label="Open KinderQuill">
+        <img src="screenshots/childrensbook2.webp" alt="KinderQuill home screen" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="state"><i></i><span class="wip">Assembling KinderQuill</span><span class="live">Live</span></span>
+      </a>
       <div>
         <span class="tag">Venice-funded flagship</span>
-        <h3>Kinder<i>Quill</i></h3>
-        <p class="say">Personalized children's storybooks in one tap. It is built around the bedtime ritual rather than the demo: <b>daily story prompts, reading streaks, resume where you left off</b>, and a night-light reading scene.</p>
+        <h3>KinderQuill</h3>
+        <p class="say">Personalized children's storybooks in one tap, built around the bedtime ritual: daily story prompts, reading streaks, resume where you left off, and a night-light reading scene.</p>
         <dl class="uses">
           <div><dt>Stories</dt><dd>Age-tuned writing from Venice text models</dd></div>
           <div><dt>Pictures</dt><dd>Ghibli-style illustrations with qwen-image</dd></div>
           <div><dt>Narration</dt><dd>Read aloud with Kokoro text-to-speech</dd></div>
         </dl>
-        <div class="cta">
-          <a class="btn solid" href="https://kinderquill.up.railway.app" target="_blank" rel="noopener">Open KinderQuill ↗</a>
-          <a class="btn line" href="https://github.com/vivmuk/Childrensbook2" target="_blank" rel="noopener">Source</a>
-        </div>
+        <div class="cta"><a class="btn primary" href="https://kinderquill.up.railway.app" target="_blank" rel="noopener">Open KinderQuill</a><a class="btn ghost" href="https://github.com/vivmuk/Childrensbook2" target="_blank" rel="noopener">Source</a></div>
       </div>
     </article>
 
-    <article class="flag flip">
-      <a class="art" data-tilt href="https://ai-partner.up.railway.app" target="_blank" rel="noopener" aria-label="Open AI Partner"><img class="bleed" src="art/flagship/ai-partner.webp" alt="Watercolor of a Venetian palazzo council chamber with a long table of expert advisors, their ideas joined into a gold constellation under a night-blue ceiling, one empty chair at the head" width="2528" height="1696" loading="lazy" decoding="async"></a>
+    <article class="flag flip" data-stage>
+      <a class="frame" data-frame href="https://ai-partner.up.railway.app" target="_blank" rel="noopener" aria-label="Open AI Partner">
+        <img src="screenshots/ai-partner.webp" alt="AI Partner home screen asking what problem is costing you money" width="1000" height="625" loading="lazy" decoding="async">
+        <span class="state"><i></i><span class="wip">Assembling AI Partner</span><span class="live">Live</span></span>
+      </a>
       <div>
         <span class="tag">Consulting firm on demand</span>
-        <h3>AI <i>Partner</i></h3>
-        <p class="say">Your team directs AI Partner agents instead of hiring consultants. Describe a problem and it assembles <b>a bespoke panel of up to 100 expert personas</b>, grounds them in live research with citations, and returns a synthesized report or an agent-era Work Chart of your process.</p>
+        <h3>AI Partner</h3>
+        <p class="say">Your team directs AI Partner agents instead of hiring consultants. Describe a problem and it assembles a panel of up to 100 expert personas, grounds them in live research with citations, and returns a report or an agent-era Work Chart.</p>
         <dl class="uses">
-          <div><dt>Panels</dt><dd>Up to 100 personas cast in parallel on Venice text models</dd></div>
-          <div><dt>Research</dt><dd>Venice web and X search with citations, plus URL scraping</dd></div>
-          <div><dt>Redesign</dt><dd>Reasoning models find breakthrough changes beyond the chart</dd></div>
+          <div><dt>Panels</dt><dd>Expert personas cast in parallel on Venice text models</dd></div>
+          <div><dt>Research</dt><dd>Venice web and X search with citations</dd></div>
+          <div><dt>Redesign</dt><dd>Reasoning models find changes beyond the chart</dd></div>
         </dl>
-        <div class="modes" aria-label="Engagement modes"><span>Deep Dive Panel</span><span>Red Team</span><span>Quick Pulse</span><span>Board Meeting</span><span>Work Chart</span></div>
-        <div class="cta">
-          <a class="btn solid" href="https://ai-partner.up.railway.app" target="_blank" rel="noopener">Open AI Partner ↗</a>
-          <a class="btn line" href="https://github.com/vivmuk/Expert-Panel" target="_blank" rel="noopener">Source</a>
-        </div>
+        <div class="modes" aria-label="Engagement modes"><span>Deep dive panel</span><span>Red team</span><span>Quick pulse</span><span>Board meeting</span><span>Work chart</span></div>
+        <div class="cta"><a class="btn primary" href="https://ai-partner.up.railway.app" target="_blank" rel="noopener">Open AI Partner</a><a class="btn ghost" href="https://github.com/vivmuk/Expert-Panel" target="_blank" rel="noopener">Source</a></div>
       </div>
     </article>
-  </div>
-</section>
+  </section>
 
-<section class="band">
-  <div class="wrap origin">
-    <img src="art/covers/origin.webp" alt="Watercolor of a birthday celebration on a Venetian rooftop terrace at sunset, lanterns and confetti over the lagoon" width="960" height="640" loading="lazy" decoding="async">
-    <div>
-      <div class="kicker">Where it started</div>
-      <h2>One Ghibli birthday card</h2>
-      <p>Early 2025: a single page that turned a photo into a Studio Ghibli-style celebration through the Venice image API. It was a toy. Then the toys kept coming: celebrations, prompt tools, generators, agents, storybooks. This page is the ledger.</p>
-      <a class="more" href="https://70animeclebration.netlify.app" target="_blank" rel="noopener">Open the original ↗</a>
+  <section id="catalog" class="wrap">
+    <div class="head">
+      <p class="cap">The catalog</p>
+      <h2>Everything else, three at a time</h2>
+      <p id="catalogNote">Each group gathers out of the field as it reaches the middle of the screen.</p>
     </div>
-  </div>
-</section>
+    <div id="trios"></div>
+  </section>
 
-<section class="section" id="picks">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="kicker">Viv's picks</div><h2>Four to open <i>first</i></h2></div>
-      <p>The workhorse, the scientist, the design brain and the heart project.</p>
-    </div>
-    <div class="picks" id="picksGrid"></div>
-  </div>
-</section>
-
-<section class="section" id="all" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="kicker">The live catalog</div><h2>Everything built on <i>Venice</i></h2></div>
-      <p id="archiveCount">Every app live on Railway, each painted for this page.</p>
+  <section id="index" class="wrap">
+    <div class="head">
+      <p class="cap">Find an app</p>
+      <h2>The whole list</h2>
     </div>
     <div class="tools">
-      <label class="search"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="m12.7 12.7 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search by name, tag or idea" aria-label="Search projects"></label>
-      <div class="chips" id="chips" role="group" aria-label="Filter projects">
+      <label class="search"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="m12.7 12.7 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search by name, tag or idea" aria-label="Search apps"></label>
+      <div class="chips" id="chips" role="group" aria-label="Filter apps">
         <button class="chip" type="button" data-tag="all" aria-pressed="true">All</button>
         <button class="chip" type="button" data-tag="pick" aria-pressed="false">Viv's picks</button>
         <button class="chip" type="button" data-tag="agents" aria-pressed="false">Agents</button>
         <button class="chip" type="button" data-tag="education" aria-pressed="false">Learning</button>
         <button class="chip" type="button" data-tag="science" aria-pressed="false">Science</button>
-        <button class="chip" type="button" data-tag="game" aria-pressed="false">Games</button>
+        <button class="chip" type="button" data-tag="pharma" aria-pressed="false">Pharma</button>
         <button class="chip" type="button" data-tag="byok" aria-pressed="false">Your own key</button>
       </div>
     </div>
-    <p class="result" id="result" aria-live="polite">Loading the catalog</p>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
+    <p class="count cap" id="count" aria-live="polite">Loading the list</p>
+    <ul class="rows" id="rows"></ul>
 
-<section class="section" id="netlify" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="kicker">Before Railway</div><h2>The Netlify <i>era</i></h2></div>
-      <p>The first experiments that proved the method: Medical Affairs tools, studios, podcastifiers and family microsites. Apps marked “Your key” run on your own Venice API key.</p>
+    <div class="films">
+      <div><h2>A short film for every app</h2><p>One a day, made with Venice video models. <span class="filmcount"></span></p></div>
+      <a class="btn ghost" href="/films">Watch the films</a>
     </div>
-    <div class="grid" id="grid2"></div>
-  </div>
-</section>
+  </section>
 
-<div class="wrap">
-  <div class="films">
-    <div><div class="kicker">Launch films</div><h2>A short film for every app</h2><p>One a day, each made with Venice video models. <span class="filmcount"></span></p></div>
-    <a class="btn solid" href="/films">Watch the films</a>
-  </div>
-</div>
-
-<section class="venice">
-  <div class="wrap">
-    <img class="lockup" src="brand/venice-logo-lockup-off-white.svg" alt="Venice" width="434" height="308">
-    <p>Every project on this page runs on the Venice API: private, uncensored access to text, image, video, voice and search models.</p>
-    <div class="cta"><a class="btn line" href="https://venice.ai" target="_blank" rel="noopener">venice.ai ↗</a><a class="btn line" href="https://github.com/vivmuk" target="_blank" rel="noopener">All the source ↗</a></div>
-  </div>
-</section>
+  <section class="venice">
+    <div class="wrap">
+      <img src="brand/venice-logo-lockup-off-white.svg" alt="Venice" width="434" height="308">
+      <p>Every project here runs on the Venice API: private, uncensored access to text, image, video, voice and search models</p>
+      <div class="cta"><a class="btn ghost" href="https://venice.ai" target="_blank" rel="noopener">Visit venice.ai</a><a class="btn ghost" href="https://github.com/vivmuk" target="_blank" rel="noopener">All the source</a></div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Paintings and films generated with the Venice API.</span>
-    <span><a href="https://github.com/vivmuk" target="_blank" rel="noopener">github.com/vivmuk</a></span>
-  </div>
+<footer class="cap">
+  <div class="wrap"><span>Venice projects by vivmuk</span><a href="https://github.com/vivmuk" target="_blank" rel="noopener">github.com/vivmuk</a></div>
 </footer>
 
 <script defer src="app.js"></script>
