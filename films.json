@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "total": 56,
  "films": [
+  {
+   "slug": "prompt-optimizer",
+   "name": "Prompt Optimizer",
+   "made": "2026-12-12",
+   "video": "films/prompt-optimizer.mp4",
+   "poster": "films/prompt-optimizer.jpg",
+   "live": "https://promptoptimizer.netlify.app",
+   "tagline": "Compile a rough draft into an engineered, provider-shaped prompt — fourteen tools on one Venice surface, nineteen models, and each maker's own guide read before a word is written."
+  },
   {
    "slug": "ma1",
    "name": "AI for Medical Affairs",
