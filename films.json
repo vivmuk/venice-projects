@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "total": 56,
  "films": [
+  {
+   "slug": "v-gen",
+   "name": "V/GEN",
+   "made": "2026-12-13",
+   "video": "films/v-gen.mp4",
+   "poster": "films/v-gen.jpg",
+   "live": "https://imagegenviv.netlify.app",
+   "tagline": "Fifty-four Venice image models, seventy-six style presets and six shapes behind one dropdown — and each model's own prompt limit, step cap and cost per image printed on the card before you press Generate."
+  },
   {
    "slug": "prompt-optimizer",
    "name": "Prompt Optimizer",
