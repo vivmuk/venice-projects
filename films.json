@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "total": 56,
  "films": [
+  {
+   "slug": "ai-partner",
+   "name": "AI Partner",
+   "made": "2026-12-14",
+   "video": "films/ai-partner.mp4",
+   "poster": "films/ai-partner.jpg",
+   "live": "https://ai-partner.up.railway.app",
+   "tagline": "Describe a business problem and twenty AI experts debate it over two rounds, a judge ranks the Top 5 moves with confidence, impact and effort, and the harness kit ships with the report."
+  },
   {
    "slug": "v-gen",
    "name": "V/GEN",
