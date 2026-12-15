@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "total": 56,
  "films": [
+  {
+   "slug": "multigen",
+   "name": "MultiGen",
+   "made": "2026-12-15",
+   "video": "films/multigen.mp4",
+   "poster": "films/multigen.jpg",
+   "live": "https://multigen.netlify.app",
+   "tagline": "Every Venice model and its real price, live on one board — 458 models, your own key."
+  },
   {
    "slug": "ai-partner",
    "name": "AI Partner",
