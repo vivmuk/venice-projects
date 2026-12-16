@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "total": 56,
  "films": [
+  {
+   "slug": "ghibli-celebration-generator",
+   "name": "Ghibli Celebration Generator",
+   "made": "2026-12-16",
+   "video": "films/ghibli-celebration-generator.mp4",
+   "poster": "films/ghibli-celebration-generator.jpg",
+   "live": "https://70animeclebration.netlify.app",
+   "tagline": "Type a celebration and a name, pick one of eight Venice image models — Nano Banana 2 renders the greeting into the red banner on a personalised Miyazaki-inspired scene, and your key stays in your browser."
+  },
   {
    "slug": "multigen",
    "name": "MultiGen",
