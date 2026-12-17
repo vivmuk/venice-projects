@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "total": 56,
  "films": [
+  {
+   "slug": "sora-2-prompt-assistant",
+   "name": "Sora 2 Prompt Assistant",
+   "made": "2026-12-17",
+   "video": "films/sora-2-prompt-assistant.mp4",
+   "poster": "films/sora-2-prompt-assistant.jpg",
+   "live": "https://sora2.netlify.app",
+   "tagline": "Professional cinematic prompt engineering for Sora 2's advanced world simulation — describe your vision, get a production-grade Sora 2 prompt."
+  },
   {
    "slug": "ghibli-celebration-generator",
    "name": "Ghibli Celebration Generator",
