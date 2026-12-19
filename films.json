@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "total": 56,
  "films": [
+  {
+   "slug": "the-new-work-chart",
+   "name": "The New Work Chart",
+   "made": "2026-12-19",
+   "video": "films/the-new-work-chart.mp4",
+   "poster": "films/the-new-work-chart.jpg",
+   "live": "https://workchart.netlify.app",
+   "tagline": "Generate clear work charts that map your process from trigger to outcome — Human, Hybrid and Agent owners on every step."
+  },
   {
    "slug": "venice-web-scraper",
    "name": "Venice Web Scraper",
