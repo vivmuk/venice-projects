@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "total": 56,
  "films": [
+  {
+   "slug": "macrolens",
+   "name": "MacroLens",
+   "made": "2026-12-20",
+   "video": "films/macrolens.mp4",
+   "poster": "films/macrolens.jpg",
+   "live": "https://zepviv.netlify.app",
+   "tagline": "AI-powered nutrition tracking that logs meals in seconds — snap a photo, scan a barcode or search 800k+ foods, with Venice AI (Vision) and USDA FoodData Central."
+  },
   {
    "slug": "the-new-work-chart",
    "name": "The New Work Chart",
