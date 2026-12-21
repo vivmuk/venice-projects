@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "total": 56,
  "films": [
+  {
+   "slug": "a-calorie",
+   "name": "A-Calorie",
+   "made": "2026-12-21",
+   "video": "films/a-calorie.mp4",
+   "poster": "films/a-calorie.jpg",
+   "live": "https://acalorie.netlify.app",
+   "tagline": "Capture a meal, optionally describe the dish, and let Mistral 3.1 24B Vision analyze every pixel for a deep nutrition readout in seconds — macros, micros, per-item breakdowns and AI caveats, with reports in French."
+  },
   {
    "slug": "macrolens",
    "name": "MacroLens",
