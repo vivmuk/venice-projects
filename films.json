@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "total": 56,
  "films": [
+  {
+   "slug": "article-to-podcast",
+   "name": "Article-to-Podcast",
+   "made": "2026-12-22",
+   "video": "films/article-to-podcast.mp4",
+   "poster": "films/article-to-podcast.jpg",
+   "live": "https://audioviv.netlify.app",
+   "tagline": "Paste or type an article and Venice AI Studio converts it into an engaging single-host podcast script, then generates podcast audio with a single AI voice host in a built-in Podcast Player with Download Podcast."
+  },
   {
    "slug": "a-calorie",
    "name": "A-Calorie",
