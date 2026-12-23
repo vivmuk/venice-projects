@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "total": 56,
  "films": [
+  {
+   "slug": "youtube-transcriber",
+   "name": "YouTube Transcriber",
+   "made": "2026-12-23",
+   "video": "films/youtube-transcriber.mp4",
+   "poster": "films/youtube-transcriber.jpg",
+   "live": "https://scriptviv.netlify.app",
+   "tagline": "Paste a YouTube URL and extract its closed captions — manual or automatic, any language, copied or exported as .txt, .json or Word. No AI processing needed."
+  },
   {
    "slug": "article-to-podcast",
    "name": "Article-to-Podcast",
