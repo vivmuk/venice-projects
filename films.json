@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "total": 56,
  "films": [
+  {
+   "slug": "mindful-leader",
+   "name": "Mindful Leader",
+   "made": "2026-12-24",
+   "video": "films/mindful-leader.mp4",
+   "poster": "films/mindful-leader.jpg",
+   "live": "https://leaderviv.netlify.app",
+   "tagline": "AI-powered emotional intelligence coaching: check in with one of 38 emotions, get a psychological and a career-coach perspective, and turn it into a small next step."
+  },
   {
    "slug": "youtube-transcriber",
    "name": "YouTube Transcriber",
