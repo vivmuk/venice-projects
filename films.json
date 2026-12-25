@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "total": 56,
  "films": [
+  {
+   "slug": "field-medical-trainer",
+   "name": "Field Medical Trainer",
+   "made": "2026-12-25",
+   "video": "films/field-medical-trainer.mp4",
+   "poster": "films/field-medical-trainer.jpg",
+   "live": "https://fmaitrainer.netlify.app",
+   "tagline": "Field Medical training platform — MSL roleplay scenarios: choose today's HCP simulation, practice complex clinical conversations without the pressure of real HCP interactions, then review transcript-backed coaching after the session."
+  },
   {
    "slug": "mindful-leader",
    "name": "Mindful Leader",
