@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "total": 56,
  "films": [
+  {
+   "slug": "childrens-book-generator",
+   "name": "Children's Book Generator (v1)",
+   "made": "2026-12-26",
+   "video": "films/childrens-book-generator.mp4",
+   "poster": "films/childrens-book-generator.jpg",
+   "live": "https://childrenbook.netlify.app",
+   "tagline": "Type a story idea, pick a grade level, a language and an illustration style, and the Children's Book Generator writes and paints a complete storybook — a cover and 8 illustrated pages — then downloads it as a printable PDF keepsake."
+  },
   {
    "slug": "field-medical-trainer",
    "name": "Field Medical Trainer",
