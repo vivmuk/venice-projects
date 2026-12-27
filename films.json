@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "total": 56,
  "films": [
+  {
+   "slug": "gpt-5-capability-explorer",
+   "name": "GPT-5 Capability Explorer",
+   "made": "2026-12-27",
+   "video": "films/gpt-5-capability-explorer.mp4",
+   "poster": "films/gpt-5-capability-explorer.jpg",
+   "live": "https://gpt5v.netlify.app",
+   "tagline": "An interactive map of what GPT‑5 can do — 12 filterable capability cards with details, examples and example prompts, 8 deliverable file types, and a Prompt Optimizer with 14 templates and 6 Venice models."
+  },
   {
    "slug": "childrens-book-generator",
    "name": "Children's Book Generator (v1)",
