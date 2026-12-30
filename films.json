@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "total": 56,
  "films": [
+  {
+   "slug": "genai-chutney",
+   "name": "GenAI Chutney",
+   "made": "2026-12-30",
+   "video": "films/genai-chutney.mp4",
+   "poster": "films/genai-chutney.jpg",
+   "live": "https://genaichutney.com",
+   "tagline": "A field guide from Ada Lovelace's Note G to the price of a million tokens in 2026."
+  },
   {
    "slug": "gpt-5-capability-explorer",
    "name": "GPT-5 Capability Explorer",
