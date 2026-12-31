@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "total": 56,
  "films": [
+  {
+   "slug": "genai-medical-affairs",
+   "name": "GenAI Medical Affairs",
+   "made": "2026-12-31",
+   "video": "films/genai-medical-affairs.mp4",
+   "poster": "films/genai-medical-affairs.jpg",
+   "live": "https://genaima.netlify.app",
+   "tagline": "Harnessing Generative AI to Drive Innovation in Medical Affairs: nine use cases, an ROI calculator, hypothetical savings, an implementation framework and data sources."
+  },
   {
    "slug": "genai-chutney",
    "name": "GenAI Chutney",
