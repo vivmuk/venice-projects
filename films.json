@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "total": 56,
  "films": [
+  {
+   "slug": "ai-in-clinical-trials",
+   "name": "AI in Clinical Trials",
+   "made": "2027-01-01",
+   "video": "films/ai-in-clinical-trials.mp4",
+   "poster": "films/ai-in-clinical-trials.jpg",
+   "live": "https://clinai.netlify.app",
+   "tagline": "How AI and Generative AI are redesigning the clinical trial process from design to submission — 18 applications across six areas, a hypothetical KPI impact panel, and the featured Digital Twin Patient Matching use case."
+  },
   {
    "slug": "genai-medical-affairs",
    "name": "GenAI Medical Affairs",
