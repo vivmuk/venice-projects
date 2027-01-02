@@ -1,7 +1,16 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "total": 56,
  "films": [
+  {
+   "slug": "agentic-ad-board",
+   "name": "Agentic AdBoard Platform",
+   "made": "2027-01-02",
+   "video": "films/agentic-ad-board.mp4",
+   "poster": "films/agentic-ad-board.jpg",
+   "live": "https://agenticadboard.netlify.app",
+   "tagline": "AI-driven simulation of medical advisory boards with digital twins of KOLs — $50K-100K per session becomes $20K-40K, and planning time drops 70%."
+  },
   {
    "slug": "ai-in-clinical-trials",
    "name": "AI in Clinical Trials",
